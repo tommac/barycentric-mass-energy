@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Zero-regularity barycentric rigidity of mass-energy equivalence and the kinematic signature quartet"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/barycentric-mass-energy"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.24910065"
+keywords:
+  - "mass-energy equivalence"
+  - "special relativity"
+  - "center of energy"
+  - "elastic collisions"
+  - "Carrollian kinematics"
+  - "Galilean kinematics"
+  - "functional equations"
+preferred-citation:
+  type: generic
+  title: "Zero-regularity barycentric rigidity of mass-energy equivalence and the kinematic signature quartet"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  doi: "10.5281/zenodo.24910065"
