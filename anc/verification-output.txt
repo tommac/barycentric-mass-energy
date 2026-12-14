@@ -1,5 +1,5 @@
 $ python3 anc/verify.py
 [PASS] 1. Multi-vertex spacetime DAG and tilted spacelike hyperplane charge conservation verified over Q.
-[PASS] 2. Symbolic general-d kappa-norm, (A2)-only reduction, local-ball bound, and sufficiency verified.
-[PASS] 3. Carrollian (A2)-vs-(A1) split, d=1 2a-periodic fusion, Q[E0,m,w,v] kink, and Euclidean reversal verified.
+[PASS] 2. Symbolic general-d kappa-norm, arbitrary-energy (A2) inversion, local-ball bound, and sufficiency verified.
+[PASS] 3. Carrollian split & inf C=0 witness, d=1 2a-periodic fusion, Galilean kink, and Euclidean 1->3 / 2->2 counts verified.
 ALL CHECKS PASSED.
