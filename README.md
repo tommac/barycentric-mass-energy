@@ -1,24 +1,24 @@
-# Zero-regularity barycentric rigidity of mass-energy equivalence and the kinematic signature quartet
+# Zero-regularity barycentric rigidity of mass-energy equivalence across the kinematic boost quartet
 
-**Tom Maciejewski** · Preprint, 2026 · [Read the paper (PDF)](paper.pdf) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24910065.svg)](https://doi.org/10.5281/zenodo.24910065)
+**Tom Maciejewski** · Preprint, 2026 · [Read the paper (PDF)](paper.pdf) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25180378.svg)](https://doi.org/10.5281/zenodo.25180378)
 
 ## Abstract
 
-Derivations of mass-energy equivalence $E_0=m c^2$ from inelastic collisions or radiation recoil (Einstein; Ehlers–Rindler–Penrose; Rohrlich; Sonego–Pin; Feigenbaum) assume smoothness of $E(\vec{v})$ and—as we prove in a rigorous obstruction proposition—fix rest energy only up to an additive function $Q(\alpha)$ of conserved reaction charges (such as particle count in elastic mechanics or baryon number in nuclear physics), leaving $\tilde{E}_\alpha(\vec{v})=m_\alpha c^2\gamma(v)+Q(\alpha)$ consistent with frame-invariant conservation across all spacelike hyperplanes, $\Delta\tilde{E}_0=c^2\Delta m$, and $\tilde{E}_0(\gamma)=0$. We resolve both obstructions using purely elastic two-body collisions of a single species in dimension $d\ge2$, assuming zero regularity (neither continuity, measurability, differentiability, nor isotropy of $E:\Omega\to(0,\infty)$), no momentum vector or four-vector postulate, no radiation, and no inelasticity. Requiring only energy conservation and inertial motion of the energy barycenter $\vec{X}_E=(E_1\vec{x}_1+\dots+E_n\vec{x}_n)/(E_1+\dots+E_n)$ across boosted symmetric scatterings $(\vec{v},-\vec{v})\to(R\vec{v},-R\vec{v})$, a five-line algebraic argument classifies all solutions across Lorentzian ($\kappa=1/c^2>0$), Galilean ($\kappa=0$), Euclidean ($\kappa=-1/c_E^2<0$), and Carrollian ($c=0$) boost kinematics. Positive rest energy ($E_0>0$) and positive Newtonian inertia ($m>0$) coexist if and only if the signature is Lorentzian, upgrading $E(\vec{u})$ to $m c^2(1-|\vec{u}|^2/c^2)^{-1/2}$ with $E_0=m c^2$. Counterexamples prove sharpness in $d$, barycentric inertiality, and signature.
+Reaction-sum derivations of mass-energy equivalence $E_0 = m c^2$ from inelastic collisions or radiative recoil determine rest energy only up to additive functions $Q(\alpha)$ of conserved reaction charges: adding any reaction invariant $Q(\alpha)$ (with $Q(\gamma) = 0$ on massless null states) to $m_\alpha c^2\gamma(v)$ preserves Lorentz-frame conservation across oriented spacelike hyperplanes, Newtonian kinetic calibration, and $\Delta\tilde{E}_0 = c^2\Delta m$ while shifting $\tilde{E}_\alpha(0) = m_\alpha c^2 + Q(\alpha)$. Taking the standard $\kappa$-boost ($\kappa \in \mathbb{R}$) and Carrollian ($c = 0$) velocity actions as kinematic inputs, we classify all positive functions $E : B_\varepsilon(0) \to (0, \infty)$ (with zero continuity, measurability, differentiability, or isotropy assumed and no independent momentum postulated) on boosted symmetric elastic collisions of a single species in dimension $d \ge 2$. For every $\kappa \in \mathbb{R}$, inertiality of the energy barycenter $X_E = (\sum_i E_i x_i)/(\sum_i E_i)$ alone forces $E(u) = E_0(1 - \kappa|u|^2)^{-1/2}$ locally on $B_\varepsilon(0)$ and automatically implies additive energy conservation; in the Carrollian branch, barycenter inertiality forces $E(u) = C(u/|u|)/|u|$ for $u \neq 0$ with arbitrary $E(0) > 0$ and positive even $C$, while energy conservation fixes $C$ constant. Defining Newtonian kinetic inertia by $m = \lim_{u \to 0^+} 2(E(u) - E(0))/u^2$, finite $m > 0$ singles out Lorentzian kinematics ($\kappa = 1/c^2 > 0$) among the four boost actions and enforces $E_0 = m c^2$. Sharpness results cover $d = 1$ scattering, the $2a$-periodic rapidity classification for single-speed $d = 1$ fusion, the Galilean barycenter kink, and Euclidean time-reversing rotations.
 
 ## What was done
 
-- Conserved-charge obstruction to inelastic and radiative proofs (Proposition 1): proves that adding any conserved reaction invariant Q(alpha) to m_alpha c^2 gamma(v) preserves frame-invariant conservation across all spacelike hyperplanes, Delta E_0 = c^2 Delta m, and E_0(gamma) = 0 while shifting rest energy to m_alpha c^2 + Q(alpha).
-- Zero-regularity barycentric rigidity and kinematic quartet classification (Theorem 2 & Corollary 3): for an arbitrary positive set-theoretic function E(v) > 0 in dimension d >= 2 (with zero continuity, measurability, differentiability, isotropy, or momentum assumptions), energy conservation and inertial motion of the energy barycenter in boosted symmetric elastic collisions classify all solutions across Lorentzian, Galilean, Euclidean, and Carrollian boost kinematics, uniquely singling out Lorentzian signature and E_0 = m c^2 when E_0 > 0 and m > 0.
-- Sharpness in dimension, barycentric inertiality, and signature (Proposition 4): proves complete non-rigidity in d = 1 elastic scattering (and instant recovery via one symmetric fusion), derives the exact Galilean energy-barycenter velocity kink, and establishes global non-existence in Euclidean signature under orientation-reversing rotations.
+- Conserved-charge counterexample family for reaction-sum laws (Proposition 1): constructs additive conserved-charge shifts E_tilde_alpha(v) = m_alpha c^2 gamma(v) + Q(alpha) (with massless null states E_tilde_gamma = c |p_gamma|, Q(gamma) = 0) that preserve Lorentz-frame conservation across oriented spacelike hyperplanes of finite multi-vertex reaction DAGs, Newtonian kinetic calibration, and Delta E_tilde_0 = c^2 Delta m while shifting rest energy to m_alpha c^2 + Q(alpha).
+- Zero-regularity barycentric rigidity, (A2)-only finite-kappa sufficiency, and local ball classification (Theorem 2 & Corollary 3): for an arbitrary positive function E : B_eps(0) -> (0, infty) in dimension d >= 2 (with no continuity, measurability, differentiability, isotropy, or independent momentum assumptions), inertiality of the energy barycenter (A2) alone across boosted symmetric elastic collisions inside B_eps(0) forces E(u) = E_0 (1 - kappa |u|^2)^(-1/2) for all kappa in R (which then satisfies (A1) automatically), whereas in the Carrollian branch (c = 0) (A2) forces E(u) = C(u/|u|)/|u| on u != 0 (leaving E(0) > 0 arbitrary and even angular profiles open until (A1) fixes C constant), singling out Lorentzian boosts among the four specified boost actions when Newtonian kinetic inertia m = lim_{u -> 0+} 2(E(u) - E(0))/u^2 is finite and strictly positive (E_0 = m c^2).
+- Sharpness in dimension, fusion quantifiers, Galilean kink, and Euclidean orientation reversal (Proposition 4): proves total non-rigidity of identical-particle elastic scattering in d = 1, proves the exact 2a-periodic rapidity classification F(eta + a) = F(eta - a) for a single fixed-speed 2-to-1 fusion in d = 1 (refuting single-speed rigidity via smooth periodic modulations while recovering full zero-regularity rigidity from fusions on any open speed interval (0, v_*)), derives the exact Galilean energy-barycenter velocity jump, and contrasts algebraic leg-label failure with t'-chronological 2-to-2 breakdown under time-reversing Euclidean SO(d+1) rotations.
 
 ## Contents
 
 | File | What it is |
 |---|---|
-| [`paper.pdf`](paper.pdf) | The paper (10 pages) |
+| [`paper.pdf`](paper.pdf) | The paper (11 pages) |
 | [`paper.tex`](paper.tex) | Its LaTeX source |
-| [`anc/verify.py`](anc/verify.py) | Standalone Python 3 verification suite (standard library only; under a second) checking the conserved-charge boost identity, exact rational kappa-norm and 2D collision sufficiency identities, Carrollian branch, Galilean kink, and Euclidean orientation-reversal breakdown. |
+| [`anc/verify.py`](anc/verify.py) | Standalone Python 3 verification suite (standard library only; RuntimeError guards) checking multi-vertex DAG hyperplane conservation with conserved charges over Q, symbolic polynomial-ring proofs of the general-d kappa-norm, (A2)-only longitudinal reduction, local ball bound (1+s)^3 - (1+3s) = s^2(3+s) > 0, and general-d sufficiency, Carrollian anisotropic (A2)-vs-(A1) separation, d = 1 2a-periodic single-fusion counterexamples, and symbolic Q[E_0,m,w,v] Galilean kink identities. |
 | [`anc/verification-output.txt`](anc/verification-output.txt) | What the scripts printed when this version was built |
 
 ## Checking the computations
@@ -32,10 +32,10 @@ python3 anc/verify.py
 ```bibtex
 @misc{maciejewski2026barycentricmc2,
   author = {Maciejewski, Tom},
-  title  = {Zero-regularity barycentric rigidity of mass-energy equivalence and the kinematic signature quartet},
+  title  = {Zero-regularity barycentric rigidity of mass-energy equivalence across the kinematic boost quartet},
   year   = {2026},
   note   = {Preprint},
-  doi    = {10.5281/zenodo.24910065},
+  doi    = {10.5281/zenodo.25180378},
 }
 ```
 

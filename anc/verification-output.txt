@@ -1,5 +1,5 @@
 $ python3 anc/verify.py
-[PASS] 1. Conserved-charge boost identity verified over Q.
-[PASS] 2. Exact kappa-norm identity and zero-regularity rigidity verified over Q.
-[PASS] 3. Carrollian branch, Galilean kink, and Euclidean breakdown verified over Q.
+[PASS] 1. Multi-vertex spacetime DAG and tilted spacelike hyperplane charge conservation verified over Q.
+[PASS] 2. Symbolic general-d kappa-norm, (A2)-only reduction, local-ball bound, and sufficiency verified.
+[PASS] 3. Carrollian (A2)-vs-(A1) split, d=1 2a-periodic fusion, Q[E0,m,w,v] kink, and Euclidean reversal verified.
 ALL CHECKS PASSED.

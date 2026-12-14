@@ -1,8 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.2in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\emergencystretch=1.5em
+\usepackage{amsmath,amssymb,amsthm,array,booktabs}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -14,8 +13,10 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\code}[1]{{\ttfamily\let\codeus\_\def\_{\codeus\allowbreak}#1}}
+\emergencystretch=1.5em
+\raggedbottom
 
-\title[Zero-regularity barycentric rigidity of mass-energy equivalence]{Zero-regularity barycentric rigidity of mass-energy equivalence and the kinematic signature quartet}
+\title[Zero-regularity barycentric rigidity of mass-energy equivalence]{Zero-regularity barycentric rigidity of mass-energy equivalence across the kinematic boost quartet}
 \author{Tom Maciejewski}
 \address{Independent researcher, New Jersey, USA}
 \email{tommaciejewski4@gmail.com}
@@ -26,581 +27,341 @@ Carrollian kinematics, Galilean kinematics, functional equations}
 \begin{document}
 
 \begin{abstract}
-Derivations of mass-energy equivalence $E_0=m c^2$ from inelastic collisions or radiation
-recoil (Einstein; Ehlers--Rindler--Penrose; Rohrlich; Sonego--Pin; Feigenbaum) assume
-smoothness of $E(\vec{v})$ and---as we prove in a rigorous obstruction proposition---fix
-rest energy only up to an additive function $Q(\alpha)$ of conserved reaction charges (such as
-particle count in elastic mechanics or baryon number in nuclear physics), leaving
-$\tilde{E}_\alpha(\vec{v})=m_\alpha c^2\gamma(v)+Q(\alpha)$ consistent with
-frame-invariant conservation across all spacelike hyperplanes, $\Delta\tilde{E}_0=c^2\Delta m$,
-and $\tilde{E}_0(\gamma)=0$. We resolve both obstructions using purely elastic two-body
-collisions of a single species in dimension $d\ge2$, assuming zero regularity (neither
-continuity, measurability, differentiability, nor isotropy of $E:\Omega\to(0,\infty)$), no
-momentum vector or four-vector postulate, no radiation, and no inelasticity. Requiring only
-energy conservation and inertial motion of the energy barycenter
-$\vec{X}_E=(E_1\vec{x}_1+\dots+E_n\vec{x}_n)/(E_1+\dots+E_n)$ across boosted symmetric
-scatterings $(\vec{v},-\vec{v})\to(R\vec{v},-R\vec{v})$, a five-line algebraic argument
-classifies all solutions across Lorentzian ($\kappa=1/c^2>0$), Galilean ($\kappa=0$),
-Euclidean ($\kappa=-1/c_E^2<0$), and Carrollian ($c=0$) boost kinematics. Positive rest energy
-($E_0>0$) and positive Newtonian inertia ($m>0$) coexist if and only if the signature is
-Lorentzian, upgrading $E(\vec{u})$ to $m c^2(1-|\vec{u}|^2/c^2)^{-1/2}$ with $E_0=m c^2$.
-Counterexamples prove sharpness in $d$, barycentric inertiality, and signature.
+Reaction-sum derivations of mass-energy equivalence $E_0 = m c^2$ from inelastic collisions or radiative recoil determine rest energy only up to additive functions $Q(\alpha)$ of conserved reaction charges: adding any reaction invariant $Q(\alpha)$ (with $Q(\gamma) = 0$ on massless null states) to $m_\alpha c^2\gamma(v)$ preserves Lorentz-frame conservation across oriented spacelike hyperplanes, Newtonian kinetic calibration, and $\Delta\tilde{E}_0 = c^2\Delta m$ while shifting $\tilde{E}_\alpha(0) = m_\alpha c^2 + Q(\alpha)$. Taking the standard $\kappa$-boost ($\kappa \in \mathbb{R}$) and Carrollian ($c = 0$) velocity actions as kinematic inputs, we classify all positive functions $E : B_\varepsilon(0) \to (0, \infty)$ (with zero continuity, measurability, differentiability, or isotropy assumed and no independent momentum postulated) on boosted symmetric elastic collisions of a single species in dimension $d \ge 2$. For every $\kappa \in \mathbb{R}$, inertiality of the energy barycenter $X_E = (\sum_i E_i x_i)/(\sum_i E_i)$ alone forces $E(u) = E_0(1 - \kappa|u|^2)^{-1/2}$ locally on $B_\varepsilon(0)$ and automatically implies additive energy conservation; in the Carrollian branch, barycenter inertiality forces $E(u) = C(u/|u|)/|u|$ for $u \neq 0$ with arbitrary $E(0) > 0$ and positive even $C$, while energy conservation fixes $C$ constant. Defining Newtonian kinetic inertia by $m = \lim_{u \to 0^+} 2(E(u) - E(0))/u^2$, finite $m > 0$ singles out Lorentzian kinematics ($\kappa = 1/c^2 > 0$) among the four boost actions and enforces $E_0 = m c^2$. Sharpness results cover $d = 1$ scattering, the $2a$-periodic rapidity classification for single-speed $d = 1$ fusion, the Galilean barycenter kink, and Euclidean time-reversing rotations.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Einstein's mass-energy equivalence $E_0 = m c^2$~\cite{Einstein1905,Einstein1906} occupies a
-singular position in mathematical physics: although its statement is purely algebraic, every
-classical derivation relies on substantial auxiliary physical or analytical hypotheses. Across
-more than a century of foundational work, published derivations fall into four principal
-classes:
+Einstein's mass-energy equivalence $E_0 = m c^2$~\cite{Einstein1905,Einstein1906} connects rest energy to low-velocity inertia through an exact algebraic relation, yet derivations in the foundational literature rely on distinct combinations of auxiliary dynamical, radiative, or smoothness hypotheses:
 \begin{enumerate}
-\item \emph{Radiative emission and Doppler recoil.} Einstein's 1905 and 1906 papers~\cite{Einstein1905,Einstein1906}
-analyzed plane-wave or cavity light emission; following critiques of low-velocity circularity
-by Ives~\cite{Ives} and Ohanian~\cite{Ohanian}, Rohrlich~\cite{Rohrlich} gave a clean
-non-circular radiative proof by invoking photon momentum $p=E/c$ alongside energy conservation.
-\item \emph{Collision kinematics without light.} Building on Ignatowsky's and later
-group-theoretic derivations of Lorentz boosts without electrodynamics~\cite{LevyLeblond1976AJP,Mermin1984,Pal,Silagadze},
-Lewis and Tolman~\cite{LewisTolman} analyzed grazing transverse elastic collisions to deduce
-the momentum factor $\gamma(v)=(1-v^2/c^2)^{-1/2}$ and then integrated mechanical work
-$dE=\mathbf{v}\cdot d\mathbf{p}$ along smooth accelerated trajectories---obtaining kinetic
-energy $E(v)-E(0)=m c^2(\gamma(v)-1)$, which leaves $E(0)$ completely undetermined. To access
-rest energy $E_0$, Einstein~\cite{Einstein1935}, Ehlers, Rindler, and Penrose~\cite{ERP},
-Sonego and Pin~\cite{SonegoPin2005,SonegoPin2009}, and Feigenbaum~\cite{Feigenbaum} invoked
-\emph{inelastic} collisions or decays ($\Delta m\neq 0$) together with $C^1$ or $C^2$
-regularity at $\mathbf{v}=\mathbf{0}$.
-\item \emph{Four-tensor and variational postulates.} Postulating the proper-time action
-$-m c^2\int d\tau$ or symmetric stress-energy conservation $\partial_\mu T^{\mu\nu}=0$~\cite{Pryce,ColemanVanVleck}
-builds $E_0=m c^2$ directly into the Lorentz covariance of $(E/c,\mathbf{p})$.
-\item \emph{Lie-algebraic cohomology.} Bargmann~\cite{Bargmann} and L\'evy-Leblond~\cite{LevyLeblond1976JMP}
-contrasted the triviality of second cohomology $H^2(\mathfrak{iso}(1,d),\mathbb{R})=0$ for the
-Poincar\'e Lie algebra against the one-dimensional Bargmann mass extension of the Galilei
-algebra $\mathfrak{gal}(d)$, assuming smooth Lie group actions.
+\item \emph{Radiative emission and Doppler recoil.} Einstein's 1905 and 1906 arguments~\cite{Einstein1905,Einstein1906} combined relativistic Doppler/aberration transformation of light energy with a low-velocity Newtonian kinetic-energy comparison; following critiques of low-speed approximations by Ives~\cite{Ives} and Ohanian~\cite{Ohanian}, Rohrlich~\cite{Rohrlich} gave an exact radiative recoil derivation by postulating photon momentum $p = E/c$ together with energy-momentum conservation and Newtonian low-speed calibration.
+\item \emph{Collision kinematics without light.} Building on derivations of Lorentz boosts without electrodynamics~\cite{LevyLeblond1976AJP,Mermin1984,Pal,Silagadze}, Lewis and Tolman~\cite{LewisTolman} analyzed grazing transverse elastic collisions for a postulated conserved momentum $\mathbf{p}(\mathbf{v}) = m(v)\mathbf{v}$ assuming $\lim_{v\to 0} m(v) = m_0$, and integrated $dE = \mathbf{v}\cdot d\mathbf{p}$ along smooth accelerations to obtain $E(v) - E(0) = m_0 c^2(\gamma(v) - 1)$, leaving $E(0)$ arbitrary. To constrain rest energy without radiation, Einstein~\cite{Einstein1935} and Ehlers, Rindler, and Penrose~\cite{ERP} analyzed inelastic collisions ($\Delta m \neq 0$) calibrated by the low-speed kinetic limit of $\gamma(v)$, while Sonego and Pin~\cite{SonegoPin2005,SonegoPin2009} and Feigenbaum~\cite{Feigenbaum} derived relativistic energy-momentum within $C^1$ or $C^2$ multi-particle collision frameworks supplemented by coalitional or four-covector composition laws.
+\item \emph{Four-tensor and variational postulates.} Postulating the proper-time action $-m c^2\int d\tau$ or symmetric stress-energy conservation $\partial_\mu T^{\mu\nu} = 0$~\cite{Pryce,ColemanVanVleck} builds $E_0 = m c^2$ directly into the Lorentz transformation of $(E/c, \mathbf{p})$.
+\item \emph{Lie-algebraic cohomology.} Bargmann~\cite{Bargmann} and L\'evy-Leblond~\cite{LevyLeblond1976JMP} contrasted the vanishing second cohomology $H^2(\mathfrak{iso}(1,d), \mathbb{R}) = 0$ of the Poincar\'e algebra (for all $d \ge 1$) against the non-trivial Bargmann mass central extension of the Galilei algebra $\mathfrak{gal}(d)$ (one-dimensional for $d \ge 3$, and two-dimensional in the planar case $d = 2$ where an exotic central charge coexists with mass~\cite{LevyLeblond1976JMP}), assuming smooth Lie group representations.
 \end{enumerate}
 
-Closer inspection of all scattering and radiative derivations in classes~(1) and~(2) reveals a
-fundamental mathematical obstruction that appears not to have been isolated formally in the
-literature. Whenever a physical theory possesses a non-zero additive conserved quantum number
-$Q(\alpha)$---such as particle count in purely elastic mechanics, or baryon number $B(\alpha)$
-and lepton number $L(\alpha)$ in nuclear and hadronic reactions---every allowed transition
-satisfies $\sum_{\mathrm{in}} Q = \sum_{\mathrm{out}} Q$. Adding $Q(\alpha)$ directly to
-$m_\alpha c^2\gamma(v)$ breaks four-vector covariance of $(E/c,\mathbf{p})$ while preserving
-\emph{every} frame-invariant scattering conservation law! Our first result makes this
-independence obstruction completely rigorous.
+From the viewpoint of kinetic theory---where additive collision invariants include conserved species or particle numbers alongside momentum and energy---purely reaction-sum conservation laws face an elementary ambiguity whenever a reaction family admits a non-zero additive conserved quantum number $Q(\alpha)$ (such as particle number in elastic mechanics, or baryon and lepton numbers in nuclear and hadronic processes). Adding $Q(\alpha)$ to $m_\alpha c^2\gamma(v)$ breaks four-vector covariance of $(E/c, \mathbf{p})$ (and violates coalitional rest-mass identification if composite particles are identified solely by total invariant mass), yet preserves frame-invariant conservation of $\sum \widetilde{E}$ and $\sum \mathbf{p}$ in every inertial frame. Proposition~\ref{prop:obstruction} records an explicit counterexample family illustrating this reaction-sum ambiguity.
 
-\begin{proposition}[Conserved-charge obstruction to scattering and radiative proofs]\label{prop:obstruction}
-Let $\mathcal{S}$ be a set of particle species (possibly including massless photons $\gamma$
-with $m_\gamma=0$), and let $\mathcal{R}$ be any family of local multi-particle reactions
-$\sum_{a=1}^r \alpha_a(\mathbf{v}_a)\to\sum_{b=1}^s \beta_b(\mathbf{u}_b)$ conserving standard
-relativistic four-momentum. Suppose $\mathcal{R}$ admits a non-zero additive reaction
-invariant $Q:\mathcal{S}\to\mathbb{R}$ satisfying $\sum_{a=1}^r Q(\alpha_a)=\sum_{b=1}^s Q(\beta_b)$
-in every reaction of $\mathcal{R}$ and $Q(\gamma)=0$. Define for massive species
-($\mathbf{v}\in B_c(\mathbf{0})\subset\mathbb{R}^d$)
+\begin{proposition}[Conserved-charge shift family for reaction-sum laws]\label{prop:obstruction}
+Let $\mathcal{S}$ be a set of particle species (possibly including massless null states $\gamma$ with invariant mass $m_\gamma = 0$), and let $\mathcal{R}$ be any family of local multi-particle reactions $\sum_{a=1}^r \alpha_a(\mathbf{v}_a) \to \sum_{b=1}^s \beta_b(\mathbf{u}_b)$ conserving standard relativistic four-momentum in $\mathbb{R}^{1+d}$. Suppose $\mathcal{R}$ admits a non-zero additive reaction invariant $Q : \mathcal{S} \to \mathbb{R}$ satisfying $\sum_{a=1}^r Q(\alpha_a) = \sum_{b=1}^s Q(\beta_b)$ in every reaction of $\mathcal{R}$ and $Q(\gamma) = 0$. Define for massive species ($\mathbf{v} \in B_c(\mathbf{0}) \subset \mathbb{R}^d$)
 \begin{equation}\label{eq:charge-twist}
-  \widetilde{E}_\alpha(\mathbf{v}) := \frac{m_\alpha c^2}{\sqrt{1-|\mathbf{v}|^2/c^2}} + Q(\alpha),
-  \qquad \mathbf{p}_\alpha(\mathbf{v}) := \frac{m_\alpha\mathbf{v}}{\sqrt{1-|\mathbf{v}|^2/c^2}},
+  \widetilde{E}_\alpha(\mathbf{v}) := \frac{m_\alpha c^2}{\sqrt{1 - |\mathbf{v}|^2/c^2}} + Q(\alpha),
+  \qquad
+  \mathbf{p}_\alpha(\mathbf{v}) := \frac{m_\alpha\mathbf{v}}{\sqrt{1 - |\mathbf{v}|^2/c^2}},
 \end{equation}
-with photon energy-momentum
-$(\widetilde{E}_\gamma,\mathbf{p}_\gamma) = (\hbar\omega,\allowbreak\,(\hbar\omega/c)\hat{\mathbf{n}})$.
-Then:
+and for massless null states $(\widetilde{E}_\gamma, \mathbf{p}_\gamma) := (c|\mathbf{p}_\gamma|, \mathbf{p}_\gamma)$ with $\widetilde{E}_\gamma = \hbar\omega > 0$ and $Q(\gamma) = 0$. Then:
 \begin{enumerate}
-\item Total energy $\sum\widetilde{E}$ and total momentum $\sum\mathbf{p}$ are conserved in
-every reaction of $\mathcal{R}$ in \emph{every} Lorentz frame, and across \emph{every}
-spacelike hyperplane of any finite multi-vertex reaction history.
-\item Kinetic energy satisfies $\widetilde{E}_\alpha(\mathbf{v})-\widetilde{E}_\alpha(\mathbf{0})=\frac{1}{2}m_\alpha|\mathbf{v}|^2+O(|\mathbf{v}|^4)$
-as $\mathbf{v}\to\mathbf{0}$, photons satisfy $\widetilde{E}_0(\gamma)=0$, and every inelastic
-or radiative reaction in $\mathcal{R}$ satisfies $\Delta\widetilde{E}_0 = c^2\Delta m$.
-\item Nevertheless, $\widetilde{E}_\alpha(\mathbf{0}) = m_\alpha c^2 + Q(\alpha) \neq m_\alpha c^2$
-on every sector with $Q(\alpha)\neq 0$.
+\item In every inertial frame $S'$ related to $S$ by $\Lambda \in \operatorname{SO}^+(1, d)$, total energy $\sum \widetilde{E}'$ and total momentum $\sum \mathbf{p}'$ are conserved at every vertex of $\mathcal{R}$, and across every spacelike hyperplane $\Sigma \subset \mathbb{R}^{1+d}$ avoiding the vertices of any finite directed acyclic multi-vertex reaction history (with future-directed external and internal timelike/null straight worldline segments).
+\item Massive kinetic energy satisfies $\widetilde{E}_\alpha(\mathbf{v}) - \widetilde{E}_\alpha(\mathbf{0}) = \frac{1}{2}m_\alpha|\mathbf{v}|^2 + O(|\mathbf{v}|^4)$ as $\mathbf{v} \to \mathbf{0}$, massless states obey $\widetilde{E}_\gamma = c|\mathbf{p}_\gamma|$ with zero invariant-mass offset, and every massive-to-massive or radiative reaction in $\mathcal{R}$ satisfies $\sum_{b\text{ massive}}\widetilde{E}_{\beta_b}(\mathbf{0}) - \sum_{a\text{ massive}}\widetilde{E}_{\alpha_a}(\mathbf{0}) = c^2\Delta m$.
+\item Nevertheless, $\widetilde{E}_\alpha(\mathbf{0}) = m_\alpha c^2 + Q(\alpha) \neq m_\alpha c^2$ on every species with $Q(\alpha) \neq 0$.
 \end{enumerate}
 \end{proposition}
 
-How, then, does special relativity uniquely fix $E_0 = m c^2$ \emph{without} invoking general
-relativity, four-vectors, Lagrangians, inelastic mass defects, or even continuity of
-$E(\mathbf{v})$? In this paper we prove that $E_0 = m c^2$ is already rigidly forced inside
-\emph{purely elastic two-body collisions of a single species of fixed mass $m>0$} in spatial
-dimension $d\ge2$, with \emph{zero regularity} assumed on $E:\Omega\to(0,\infty)$ (not even
-continuity, measurability, or rotational invariance) and \emph{no momentum vector postulated at
-all}, once frame-invariant energy conservation is paired with inertial motion of the
-\emph{energy barycenter} (center of energy)
+Proposition~\ref{prop:obstruction} constructs a concrete family of reaction-sum counterexamples rather than claiming that charge shifts exhaust all solutions for arbitrary $\mathcal{R}$. It shows, however, that eliminating $Q(\alpha)$ without inelastic cross-sector annihilation into $Q = 0$ states requires a physical principle sensitive to the \emph{level} of $E$, not merely reaction differences $\Delta E$.
+
+In this paper we show that once one takes a spacetime boost velocity action as a kinematic input, inertial motion of the \emph{energy barycenter} (center of energy~\cite{Einstein1906,Pryce,ColemanVanVleck})
 \[
-  \mathbf{X}_E(t) := \frac{\sum_i E(\mathbf{v}_i)\,\mathbf{x}_i(t)}{\sum_i E(\mathbf{v}_i)} .
+  \mathbf{X}_E(t) := \frac{\sum_i E(\mathbf{v}_i)\,\mathbf{x}_i(t)}{\sum_i E(\mathbf{v}_i)}
 \]
-Note that $\mathbf{X}_E(t)$ is defined purely as the spatial barycenter of whatever positive
-scalar energy $E(\mathbf{v})>0$ is under test, without assuming $E=mc^2$.
+across boosted symmetric elastic two-body collisions of a \emph{single} species in spatial dimension $d \ge 2$ rigidly fixes $E(\mathbf{u})$ with \emph{zero regularity} assumed on $E$ (neither continuity, measurability, differentiability, nor isotropy) and with \emph{no independent momentum vector $\mathbf{p}(\mathbf{v})$ postulated}. Moreover, we carry out this classification uniformly across the four standard isotropic boost actions in the Bacry--L\'evy-Leblond kinematic hierarchy~\cite{BacryLevyLeblond,LevyLeblond1965,Duval,deBoer}: Lorentzian ($\kappa = 1/c^2 > 0$), Galilean ($\kappa = 0$), Euclidean ($\kappa = -1/c_E^2 < 0$), and Carrollian ($c = 0$); see Definition~\ref{def:kinematics} for the precise boost formulas and admissible local collision families on open balls $B_\varepsilon(\mathbf{0}) \subseteq \Omega$.
 
-Even more strikingly, our elementary five-line algebraic proof works uniformly across all four
-isotropic spacetime boost kinematics in the Bacry--L\'evy-Leblond hierarchy~\cite{BacryLevyLeblond,LevyLeblond1965,Duval,deBoer}:
-Lorentzian ($\kappa=1/c^2>0$), Galilean ($\kappa=0$), Euclidean/elliptic ($\kappa=-1/c_E^2<0$),
-and Carrollian ($c=0$). We refer to Definition~\ref{def:kinematics} in Section~\ref{sec:kinematics}
-for the precise formulas of $\kappa$-boost velocity addition $\mathbf{w}\oplus_\kappa\mathbf{v}$
-on $\Omega_\kappa:=\{\mathbf{v}\in\mathbb{R}^d:\kappa|\mathbf{v}|^2<1\}$, Carrollian boost
-action $\mathbf{b}\triangleright\mathbf{v}=\mathbf{v}/(1+\mathbf{b}\cdot\mathbf{v})$, and
-orientation-preserving boosted symmetric elastic collisions
-$(\mathbf{v}_1,\mathbf{v}_2) = (\mathbf{w}\oplus\mathbf{v},\allowbreak\,\mathbf{w}\oplus(-\mathbf{v}))
-\to (\mathbf{u}_1,\mathbf{u}_2) = (\mathbf{w}\oplus R\mathbf{v},\allowbreak\,\mathbf{w}\oplus(-R\mathbf{v}))$
-for $R\in\operatorname{SO}(d)$.
+A notable structural surprise emerges when comparing the finite-$\kappa$ and Carrollian branches: for every $\kappa \in \mathbb{R}$, \emph{barycentric inertiality~(A2) alone}---without assuming additive energy conservation~(A1)!---already uniquely forces $E(\mathbf{u}) = E_0(1 - \kappa|\mathbf{u}|^2)^{-1/2}$, which in turn satisfies~(A1) automatically on all boosted symmetric elastic collisions. By contrast, in the Carrollian branch ($c = 0$),~(A2) alone leaves both $E(\mathbf{0}) > 0$ and an arbitrary positive \emph{even} angular profile $C(\hat{\mathbf{u}}) = C(-\hat{\mathbf{u}})$ undetermined in $E(\mathbf{u}) = C(\hat{\mathbf{u}})/|\mathbf{u}|$ ($\mathbf{u} \neq \mathbf{0}$), and~(A1) is genuinely required to enforce angular constancy $C(\hat{\mathbf{u}}) \equiv C$.
 
-\begin{theorem}[Zero-regularity barycentric rigidity and kinematic quartet classification]\label{thm:main}
-Fix spatial dimension $d\ge2$, and let $E:\Omega\to(0,\infty)$ be an arbitrary set-theoretic
-positive function (no continuity, measurability, differentiability, or rotational invariance
-assumed a priori). Consider the two elastic collision axioms across all orientation-preserving
-boosted symmetric elastic collisions $(\mathbf{v}_1,\mathbf{v}_2)\to(\mathbf{u}_1,\mathbf{u}_2)$:
+\begin{theorem}[Zero-regularity barycentric rigidity across the boost quartet]\label{thm:main}
+Fix spatial dimension $d \ge 2$. Let $\Omega$ denote $\Omega_\kappa := \{\mathbf{v} \in \mathbb{R}^d : \kappa|\mathbf{v}|^2 < 1\}$ in the finite-$\kappa$ case ($\kappa \in \mathbb{R}$) or $\mathbb{R}^d$ in the Carrollian case ($c = 0$), let $U := B_\varepsilon(\mathbf{0}) \cap \Omega$ for any radius $\varepsilon \in (0, \infty]$ (so $U = \Omega$ when $\varepsilon = \infty$), and let $E : U \to (0, \infty)$ be an arbitrary positive function with $E_0 := E(\mathbf{0}) > 0$ (assuming no continuity, measurability, differentiability, or rotational invariance). Consider the elastic collision conditions across all orientation-preserving boosted symmetric elastic collisions $(\mathbf{v}_1, \mathbf{v}_2) \to (\mathbf{u}_1, \mathbf{u}_2)$ of Definition~\ref{def:kinematics}(3) whose four velocities lie in $U$:
 \begin{enumerate}
 \item[(A1)] \emph{Additive energy conservation:}
-$E(\mathbf{v}_1)+E(\mathbf{v}_2) = E(\mathbf{u}_1)+E(\mathbf{u}_2)$.
-\item[(A2)] \emph{Inertial energy barycenter:} The velocity $\dot{\mathbf{X}}_E$ of the energy
-barycenter is unchanged across point collisions, i.e.,
+$E(\mathbf{v}_1) + E(\mathbf{v}_2) = E(\mathbf{u}_1) + E(\mathbf{u}_2)$.
+\item[(A2)] \emph{Inertial energy barycenter:}
 \[
-  \frac{E(\mathbf{v}_1)\mathbf{v}_1 + E(\mathbf{v}_2)\mathbf{v}_2}{E(\mathbf{v}_1)+E(\mathbf{v}_2)}
-  = \frac{E(\mathbf{u}_1)\mathbf{u}_1 + E(\mathbf{u}_2)\mathbf{u}_2}{E(\mathbf{u}_1)+E(\mathbf{u}_2)}.
+  \frac{E(\mathbf{v}_1)\mathbf{v}_1 + E(\mathbf{v}_2)\mathbf{v}_2}{E(\mathbf{v}_1) + E(\mathbf{v}_2)}
+  = \frac{E(\mathbf{u}_1)\mathbf{u}_1 + E(\mathbf{u}_2)\mathbf{u}_2}{E(\mathbf{u}_1) + E(\mathbf{u}_2)}.
 \]
 \end{enumerate}
-Set $E_0:=E(\mathbf{0})>0$ whenever $\mathbf{0}\in\Omega$. Then:
+(Note that when~(A1) and~(A2) both hold, they are jointly equivalent to conservation of $E_1 + E_2$ and of the energy-weighted velocity sum $E_1\mathbf{v}_1 + E_2\mathbf{v}_2$, without postulating a separate momentum function independent of $E$.) Then:
 \begin{enumerate}
-\item \emph{Unified $\kappa$-classification ($\kappa\in\mathbb{R}$):} On $\Omega_\kappa$, $E$
-satisfies~(A1) and~(A2) if and only if
-\begin{equation}\label{eq:E-kappa}
-  E(\mathbf{u}) = \frac{E_0}{\sqrt{1 - \kappa|\mathbf{u}|^2}}
-  \qquad \forall\,\mathbf{u}\in\Omega_\kappa .
-\end{equation}
-In particular, $E$ is automatically real-analytic and $\operatorname{O}(d)$-invariant, and the
-Newtonian kinetic inertia limit (writing $u:=|\mathbf{u}|$)
-\begin{equation}\label{eq:mass-limit}
-  m := \lim_{u\to 0^+}\frac{2\big(E(\mathbf{u})-E(\mathbf{0})\big)}{u^2}
-     = \kappa E_0
-\end{equation}
-automatically exists, yielding three distinct regimes:
+\item \emph{Unified finite-$\kappa$ classification ($\kappa \in \mathbb{R}$) from~(A2) alone:} On $U = B_\varepsilon(\mathbf{0}) \cap \Omega_\kappa$, the following three statements are equivalent:
+  \begin{enumerate}
+    \item $E$ satisfies~(A2) for all orientation-preserving boosted symmetric collisions in $U$;
+    \item $E$ satisfies both~(A1) and~(A2) for all orientation-preserving boosted symmetric collisions in $U$;
+    \item For every $\mathbf{u} \in U$,
+    \begin{equation}\label{eq:E-kappa}
+      E(\mathbf{u}) = \frac{E_0}{\sqrt{1 - \kappa|\mathbf{u}|^2}}.
+    \end{equation}
+  \end{enumerate}
+  Consequently, $E$ is automatically real-analytic and $\operatorname{O}(d)$-invariant on $U$, and the energy-defined Newtonian kinetic inertia limit (writing $u := |\mathbf{u}|$)
+  \begin{equation}\label{eq:mass-limit}
+    m := \lim_{u \to 0^+}\frac{2\bigl(E(\mathbf{u}) - E(\mathbf{0})\bigr)}{u^2} = \kappa E_0
+  \end{equation}
+  exists along every approach to $\mathbf{0}$, yielding three regimes:
   \begin{itemize}
-  \item \emph{Lorentzian ($\kappa=1/c^2>0$, $\Omega_\kappa=B_c(\mathbf{0})$):} $m>0$ and
-  $E_0 = m c^2$ uniquely; furthermore, the conserved energy flux $c^{-2}E(\mathbf{u})\mathbf{u}$
-  automatically equals relativistic momentum $m\gamma(u)\mathbf{u}$.
-  \item \emph{Galilean ($\kappa=0$, $\Omega_0=\mathbb{R}^d$):} $E(\mathbf{u})\equiv E_0$ is
-  constant and $m=0$; no velocity-dependent energy ($m>0$) admits an inertial energy barycenter.
-  \item \emph{Euclidean ($\kappa=-1/c_E^2<0$, $\Omega_\kappa=\mathbb{R}^d$):} $m=-E_0/c_E^2<0$;
-  positive rest energy forces negative Newtonian kinetic inertia.
+    \item \emph{Lorentzian ($\kappa = 1/c^2 > 0$, $\Omega_\kappa = B_c(\mathbf{0})$):} $m > 0$ and $E_0 = m c^2$ uniquely, with conserved energy flux $c^{-2}E(\mathbf{u})\mathbf{u} = m\gamma(u)\mathbf{u}$.
+    \item \emph{Galilean ($\kappa = 0$, $\Omega_0 = \mathbb{R}^d$):} $E(\mathbf{u}) \equiv E_0$ and $m = 0$; no velocity-dependent energy ($m \neq 0$) has an inertial energy barycenter.
+    \item \emph{Euclidean ($\kappa = -1/c_E^2 < 0$, $\Omega_\kappa = \mathbb{R}^d$):} $m = -E_0/c_E^2 < 0$; positive rest energy implies negative kinetic inertia~\eqref{eq:mass-limit}.
   \end{itemize}
-\item \emph{Carrollian classification ($c=0$):} On $\mathbb{R}^d\setminus\{\mathbf{0}\}$, $E$
-satisfies~(A1) and~(A2) under local Carrollian boosts ($|\mathbf{b}\cdot\mathbf{v}|<1$,
-$|\mathbf{b}\cdot R\mathbf{v}|<1$) if and only if
-\begin{equation}\label{eq:E-carroll}
-  E(\mathbf{u}) = \frac{C}{|\mathbf{u}|} \qquad \forall\,\mathbf{u}\in\mathbb{R}^d\setminus\{\mathbf{0}\}
-\end{equation}
-for a constant $C>0$, which diverges as $\mathbf{u}\to\mathbf{0}$; in particular, not even
-constant functions $E(\mathbf{u})\equiv E_0$ satisfy~(A2) under Carrollian boosts.
+\item \emph{Carrollian classification ($c = 0$) and role of~(A1):} On $U = B_\varepsilon(\mathbf{0}) \subseteq \mathbb{R}^d$:
+  \begin{enumerate}
+    \item $E$ satisfies~(A2) for all local Carrollian boosted symmetric collisions in $U$ if and only if $E(\mathbf{0}) = E_0 > 0$ is an arbitrary positive constant and there exists a function $C : S^{d-1} \to (0, \infty)$ satisfying $C(-\hat{\mathbf{n}}) = C(\hat{\mathbf{n}})$ such that $E(\mathbf{u}) = C(\mathbf{u}/|\mathbf{u}|)/|\mathbf{u}|$ for all $\mathbf{u} \in U \setminus \{\mathbf{0}\}$.
+    \item $E$ satisfies both~(A1) and~(A2) in $U$ if and only if $E(\mathbf{0}) = E_0 > 0$ is arbitrary and there exists a constant $C > 0$ such that
+    \begin{equation}\label{eq:E-carroll}
+      E(\mathbf{u}) = \frac{C}{|\mathbf{u}|} \qquad \forall\,\mathbf{u} \in U \setminus \{\mathbf{0}\}.
+    \end{equation}
+  \end{enumerate}
+  In both Carrollian cases, $E(\mathbf{u}) \to +\infty \neq E(\mathbf{0})$ as $|\mathbf{u}| \to 0^+$, so the kinetic-inertia limit~\eqref{eq:mass-limit} diverges to $+\infty$ (and constant functions $E \equiv E_0$ violate~(A2)).
 \end{enumerate}
 \end{theorem}
 
-\begin{corollary}[Signature selection and elimination of conserved-charge offsets]\label{cor:signature}
-Let $d\ge2$. Among all four isotropic boost kinematics (Lorentzian, Galilean, Euclidean, and
-Carrollian), Lorentzian kinematics ($\kappa=1/c^2>0$) is the \emph{unique} kinematics admitting
-a positive energy function on a neighborhood of $\mathbf{u}=\mathbf{0}$ with finite, strictly
-positive Newtonian inertia $m>0$, and it uniquely enforces $E_0=m c^2$. In particular, in any
-multi-species Lorentzian theory of Proposition~\ref{prop:obstruction} where each massive
-species $\alpha$ can scatter elastically off an identical copy of itself and satisfies~(A1)
-and~(A2), every conserved-charge offset vanishes ($Q(\alpha)=0$) and
-$E_\alpha(\mathbf{0})=m_\alpha c^2$.
+\begin{corollary}[Selection among the four boost actions and charge-offset elimination]\label{cor:signature}
+Fix $d \ge 2$ and $\varepsilon > 0$. Among the four specified boost actions of Definition~\ref{def:kinematics} (Lorentzian, Galilean, Euclidean, and Carrollian), Lorentzian kinematics ($\kappa = 1/c^2 > 0$) is the unique action admitting a positive energy function $E : B_\varepsilon(\mathbf{0}) \cap \Omega \to (0, \infty)$ satisfying~(A2) whose energy-defined Newtonian kinetic inertia~\eqref{eq:mass-limit} exists as a finite strictly positive number $m > 0$, and it uniquely enforces $E(\mathbf{0}) = m c^2$. In particular, in any Lorentzian theory of Proposition~\ref{prop:obstruction} in which each massive species $\alpha$ admits all boosted symmetric elastic collisions of Definition~\ref{def:kinematics}(3) inside some ball $B_{\varepsilon_\alpha}(\mathbf{0}) \subseteq B_c(\mathbf{0})$, satisfies~(A2), and has kinetic inertia~\eqref{eq:mass-limit} equal to $m_\alpha > 0$, every charge shift vanishes ($Q(\alpha) = 0$) and $\widetilde{E}_\alpha(\mathbf{0}) = m_\alpha c^2$.
 \end{corollary}
 
-Our final result establishes the sharpness of every hypothesis in Theorem~\ref{thm:main},
-including an exact formula for the Galilean energy-barycenter velocity jump, the global
-orientation-reversal breakdown in Euclidean signature, and the dimensional threshold $d\ge2$.
+Our final result establishes dimensional sharpness in $d = 1$---including the exact $2a$-periodic rapidity classification when a single fixed-speed $2 \to 1$ fusion is adjoined, versus full zero-regularity recovery across an open interval of fusion speeds---alongside the Galilean barycenter velocity jump and the chronological versus algebraic breakdown of time-reversing Euclidean $\operatorname{SO}(d+1)$ rotations.
 
-\begin{proposition}[Dimensional and kinematic sharpness]\label{prop:sharp}
+\begin{proposition}[Dimensional, fusion-quantifier, and kinematic sharpness]\label{prop:sharp}
+\leavevmode
 \begin{enumerate}
-\item \emph{Breakdown in $d=1$ elastic scattering and recovery via fusion:} For $d=1$,
-$\operatorname{SO}(1)=\{+1\}$ (and even under $\operatorname{O}(1)=\{\pm1\}$, $(v,-v)\to(\pm v,\mp v)$
-merely permutes the boosted pair), so \emph{every} positive function $E:(-c,c)\to(0,\infty)$---for
-instance the nowhere-continuous rapidity function $E(c\tanh\theta)=2+\mathbf{1}_{\mathbb{Q}}(\theta)$---satisfies~(A1)
-and~(A2) for identical-particle $2$-body elastic collisions. Adjoining a single symmetric
-inelastic fusion $\alpha(v)+\alpha(-v)\to\beta_v(0)$ immediately restores full zero-regularity
-rigidity $E_\alpha(u)=m_\alpha c^2(1-u^2/c^2)^{-1/2}$ in $d=1$.
-\item \emph{Explicit Galilean barycentric kink:} In Galilean kinematics ($\kappa=0$, $d\ge2$),
-the classical energy $E_{\mathrm{Gal}}(\mathbf{u})=E_0+\frac{1}{2}m|\mathbf{u}|^2$ ($E_0,m>0$)
-satisfies~(A1) identically, but in a boosted $90^\circ$ elastic collision
-$(w\hat{\mathbf{e}}_1\pm v\hat{\mathbf{e}}_1)\to(w\hat{\mathbf{e}}_1\pm v\hat{\mathbf{e}}_2)$
-its energy barycenter suffers the non-zero velocity jump
+\item \emph{Breakdown in $d = 1$ elastic scattering and rapidity-periodicity dichotomy for $2 \to 1$ fusion:}
+  \begin{enumerate}
+    \item For $d = 1$ identical-particle $2 \to 2$ elastic collisions, $\operatorname{O}(1) = \{\pm 1\}$ merely permutes $(\mathbf{v}_1, \mathbf{v}_2)$, so \emph{every} positive function $E : (-c, c) \to (0, \infty)$ (e.g.\ $E(c\tanh\eta) = 2 + \mathbf{1}_{\mathbb{Q}}(\eta)$) satisfies~(A1) and~(A2).
+    \item Fix a \emph{single} fusion speed $v = c\tanh a \in (0, c)$ ($a > 0$) in $d = 1$, and consider all Lorentz-boosted symmetric fusions $\alpha(v_1) + \alpha(v_2) \to \beta_v(w)$ with $v_{1,2} = \frac{w \pm v}{1 \pm wv/c^2}$ ($w \in (-c, c)$). Writing $E_\alpha(c\tanh\eta) =: F(\eta)\cosh\eta$, pairs $(E_\alpha, E_{\beta_v}) : (-c, c) \to (0, \infty)^2$ satisfy~(A1) and~(A2) across all boosts of this single fusion if and only if $F : \mathbb{R} \to (0, \infty)$ is $2a$-periodic ($F(\eta + a) = F(\eta - a)$ for all $\eta \in \mathbb{R}$) and $E_{\beta_v}(c\tanh\eta) = 2 F(\eta + a)\cosh\eta\cosh a$. In particular, a single fixed-speed fusion does \emph{not} restore rigidity, even for $C^\omega$ functions: taking $F(\eta) = 2 + \cos(\pi\eta/a) > 0$ gives smooth positive $(E_\alpha, E_{\beta_v})$ satisfying~(A1) and~(A2) with $E_\alpha(0) = 3$ yet $E_\alpha(v) = \cosh a \neq 3\cosh a$ and $m = \frac{3}{c^2}(1 - \frac{\pi^2}{3a^2}) \neq \frac{E_\alpha(0)}{c^2}$.
+    \item Conversely, if boosted symmetric fusions $\alpha(v_1) + \alpha(v_2) \to \beta_v(w)$ satisfy~(A2) across all fusion speeds $v$ in any non-empty open interval $(0, v_*) \subseteq (0, c)$ (with zero regularity assumed on $E_\alpha$), then $F$ is constant on $\mathbb{R}$ and $E_\alpha(u) = E_\alpha(0)(1 - u^2/c^2)^{-1/2}$ for all $u \in (-c, c)$.
+  \end{enumerate}
+\item \emph{Explicit Galilean barycentric kink:} In Galilean kinematics ($\kappa = 0$, $d \ge 2$), $E_{\mathrm{Gal}}(\mathbf{u}) = E_0 + \frac{1}{2}m|\mathbf{u}|^2$ ($E_0, m > 0$) satisfies~(A1) identically, whereas in the boosted $90^\circ$ collision $(w\hat{\mathbf{e}}_1 \pm v\hat{\mathbf{e}}_1) \to (w\hat{\mathbf{e}}_1 \pm v\hat{\mathbf{e}}_2)$ its energy barycenter suffers the velocity jump
 \begin{equation}\label{eq:galilean-kink}
   \Delta\dot{\mathbf{X}}_E := \dot{\mathbf{X}}_E^{\mathrm{in}} - \dot{\mathbf{X}}_E^{\mathrm{out}}
-  = \frac{2 m v^2}{2E_0 + m(w^2+v^2)}\,w\hat{\mathbf{e}}_1 \neq \mathbf{0}
-  \qquad (\forall\,w,v\neq 0).
+  = \frac{2 m v^2}{2E_0 + m(w^2 + v^2)}\,w\hat{\mathbf{e}}_1 \neq \mathbf{0}
+  \qquad (\forall\,w, v \neq 0).
 \end{equation}
-\item \emph{Global Euclidean non-existence:} In Euclidean signature ($\kappa=-1/c_E^2<0$, $d\ge2$),
-if general $\operatorname{SO}(d+1)$ rotations with $1+\kappa\mathbf{w}\cdot\mathbf{v}\neq 0$
-(allowing time-orientation reversal $1+\kappa\mathbf{w}\cdot\mathbf{v}<0$) are permitted, then
-\emph{no} positive function $E:\mathbb{R}^d\to(0,\infty)$ satisfies~(A1) and~(A2).
+\item \emph{Euclidean time-orientation reversal:} In Euclidean signature ($\kappa = -1/c_E^2 < 0$, $d \ge 2$), an $\operatorname{SO}(d+1)$ transformation with $1 + \kappa\mathbf{w}\cdot\mathbf{v} < 0$ reverses $dt'/dt = \gamma_\kappa(|\mathbf{w}|)(1 + \kappa\mathbf{w}\cdot\mathbf{v}) < 0$ on leg $\mathbf{v}_1$: chronologically in $t'$, it maps a $2 \to 2$ collision into a $1 \to 3$ or $3 \to 1$ vertex (leaving the $2 \to 2$ collision class), while if one retains the unprimed $2 \to 2$ incoming/outgoing leg labels $(\mathbf{v}_1, \mathbf{v}_2) \to (\mathbf{u}_1, \mathbf{u}_2)$ whenever $1 \pm \kappa\mathbf{w}\cdot\mathbf{z} \neq 0$, then \emph{no} positive function $E : \mathbb{R}^d \to (0, \infty)$ satisfies~(A1) and~(A2).
 \end{enumerate}
 \end{proposition}
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
-\caption{Axiom and non-circularity ledger for Theorem~\ref{thm:main}.}\label{tab:ledger}
-\begin{tabular}{ll}
+\caption{Input and output ledger for Theorem~\ref{thm:main} and Corollary~\ref{cor:signature}.}\label{tab:ledger}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
 \toprule
-Ingredient or postulate & Status in Theorem~\ref{thm:main} \\
+Ingredient or postulate & Role in Theorem~\ref{thm:main} / Corollary~\ref{cor:signature} \\
 \midrule
-Continuity, measurability, or smoothness of $E(\mathbf{v})$ & Not assumed ($C^\omega$ proved) \\
-Rotational invariance $E(R\mathbf{v})=E(\mathbf{v})$ & Not assumed (proved) \\
-Momentum $\mathbf{p}(\mathbf{v})$ or four-vector covariance & Not assumed \\
-Lagrangian $-mc^2\int d\tau$ or Lie cohomology & Not assumed \\
-Light pulses, Maxwell theory, or Doppler shift & Not assumed \\
-Inelastic reactions or mass defects $\Delta m\neq0$ & Not assumed \\
-Boosted elastic scattering in $d\ge2$ & Assumed (Prop.~\ref{prop:sharp}(1)) \\
-(A1) Additive energy conservation & Assumed \\
-(A2) Inertial energy barycenter $\dot{\mathbf{X}}_E$ & Assumed (Prop.~\ref{prop:obstruction}) \\
+Spacetime boost velocity action ($\kappa \in \mathbb{R}$ or Carrollian) & Assumed kinematic input (Def.~\ref{def:kinematics}) \\
+Rotated \& boosted $2 \to 2$ collisions in $U \subseteq \mathbb{R}^d$ ($d \ge 2$) & Assumed collision family (Prop.~\ref{prop:sharp}(1)) \\
+(A2) Inertial energy barycenter $\dot{\mathbf{X}}_E$ & Assumed; alone suffices for all $\kappa \in \mathbb{R}$ \\
+(A1) Additive energy conservation & Proved from (A2) for $\kappa \in \mathbb{R}$; fixes even $C(\hat{\mathbf{u}})$ for $c = 0$ \\
+Newtonian inertia $m = \lim_{u \to 0^+} 2(E(u) - E(0))/u^2$ & Defined from $E$; finite $m > 0$ selects $\kappa > 0$ \\
+Continuity, measurability, smoothness, or isotropy of $E$ & Not assumed ($C^\omega$ \& $\operatorname{O}(d)$ proved on $U \setminus \{0\}$) \\
+Independent momentum $\mathbf{p}(\mathbf{v})$, four-vectors, or radiation & Not assumed \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{\textbf{Ancillary verification.}}
-All proofs in Sections~2--5 are elementary pen-and-paper arguments. The standalone Python~3
-script \code{anc/verify.py} (standard library only), archived at
-\href{https://doi.org/10.5281/zenodo.24910065}{\nolinkurl{doi:10.5281/zenodo.24910065}} and
-\url{https://github.com/tommac/barycentric-mass-energy}, independently verifies over $\mathbb{Q}$
-the Lorentz boost conservation of Proposition~\ref{prop:obstruction}, the algebraic
-$\kappa$-identities and $d$-dimensional sufficiency in Theorem~\ref{thm:main}, the Carrollian
-branch, and the Galilean kink formula~\eqref{eq:galilean-kink}.
-
-\section{The Conserved-Charge Obstruction}\label{sec:obstruction}
+\section{The Conserved-Charge Counterexample Family}\label{sec:obstruction}
 
 \begin{proof}[Proof of Proposition~\ref{prop:obstruction}]
-Consider any reaction $\sum_{a=1}^r \alpha_a(\mathbf{v}_a)\to\sum_{b=1}^s \beta_b(\mathbf{u}_b)$
-in $\mathcal{R}$ observed in an inertial frame $S$, and let $S'$ be any inertial frame related
-to $S$ by a proper orthochronous Lorentz transformation $\Lambda\in\operatorname{SO}^+(1,d)$.
-For each massive species $\alpha$ define $P_\alpha^\mu(\mathbf{v}):=(m_\alpha c\gamma(v),\,m_\alpha\gamma(v)\mathbf{v})$,
-and for each photon define $P_\gamma^\mu:=(\hbar\omega/c,\,(\hbar\omega/c)\hat{\mathbf{n}})$.
-In $S'$, the transformed velocities and frequencies satisfy $P'^\mu = \Lambda^\mu_{\ \nu}P^\nu$.
-By hypothesis, standard four-momentum is conserved at the vertex in $S$:
-$\sum_{a=1}^r P_{\alpha_a}^\mu(\mathbf{v}_a) = \sum_{b=1}^s P_{\beta_b}^\mu(\mathbf{u}_b)$.
-Applying the linear operator $\Lambda$ gives $\sum_{a=1}^r P'^\mu_{\alpha_a} = \sum_{b=1}^s P'^\mu_{\beta_b}$
-in $S'$. Spatial components ($\mu=1,\dots,d$) immediately yield momentum conservation
-$\sum_{\mathrm{in}}\mathbf{p}' = \sum_{\mathrm{out}}\mathbf{p}'$ in $S'$, while multiplying the
-$\mu=0$ identity by $c$ and adding the scalar conservation identity
-$\sum_{a=1}^r Q(\alpha_a) = \sum_{b=1}^s Q(\beta_b)$ (recalling $Q(\gamma)=0$) gives
+Let $\sum_{a=1}^r \alpha_a(\mathbf{v}_a) \to \sum_{b=1}^s \beta_b(\mathbf{u}_b)$ be any reaction of $\mathcal{R}$ in an inertial frame $S$, and let $S'$ be related to $S$ by $\Lambda \in \operatorname{SO}^+(1, d)$. Set $P_\alpha^\mu(\mathbf{v}) := (m_\alpha c\gamma(v), m_\alpha\gamma(v)\mathbf{v})$ for massive species and $P_\gamma^\mu := (|\mathbf{p}_\gamma|, \mathbf{p}_\gamma)$ for massless null states. In $S'$, $P'^\mu = \Lambda^\mu_{\ \nu} P^\nu$ remains future-directed ($P'^0 > 0$). By four-momentum conservation $\sum_{a=1}^r P_{\alpha_a}^\mu = \sum_{b=1}^s P_{\beta_b}^\mu$ in $S$, linearity of $\Lambda$ gives $\sum_{a=1}^r P'^\mu_{\alpha_a} = \sum_{b=1}^s P'^\mu_{\beta_b}$ in $S'$. Spatial components ($\mu = 1, \dots, d$) yield $\sum_{\mathrm{in}}\mathbf{p}' = \sum_{\mathrm{out}}\mathbf{p}'$, while multiplying the $\mu = 0$ component by $c$ and adding $\sum_{a=1}^r Q(\alpha_a) = \sum_{b=1}^s Q(\beta_b)$ (using $Q(\gamma) = 0$ and $\widetilde{E}'_\gamma = c P'^0_\gamma$) gives
 \[
-  \sum_{a=1}^r \widetilde{E}_{\alpha_a}(\mathbf{v}'_a)
-  = \sum_{a=1}^r \big(c P'^0_{\alpha_a} + Q(\alpha_a)\big)
-  = \sum_{b=1}^s \big(c P'^0_{\beta_b} + Q(\beta_b)\big)
-  = \sum_{b=1}^s \widetilde{E}_{\beta_b}(\mathbf{u}'_b) .
+  \sum_{a=1}^r \widetilde{E}'_{\alpha_a}
+  = \sum_{a=1}^r \bigl(c P'^0_{\alpha_a} + Q(\alpha_a)\bigr)
+  = \sum_{b=1}^s \bigl(c P'^0_{\beta_b} + Q(\beta_b)\bigr)
+  = \sum_{b=1}^s \widetilde{E}'_{\beta_b}.
 \]
-More generally, consider a finite multi-vertex reaction history (a directed acyclic graph of
-free worldline segments meeting at local vertices $V$ from $\mathcal{R}$), and let
-$\Sigma_1,\Sigma_2$ be any two spacelike hyperplanes not passing through any vertex, with
-$\Sigma_2$ in the future of $\Sigma_1$. Summing vertex conservation
-$\sum_{e\in\mathrm{out}(v)}\widetilde{E}'(e) - \sum_{e\in\mathrm{in}(v)}\widetilde{E}'(e) = 0$
-over the finite set of vertices $v$ lying in the slab between $\Sigma_1$ and $\Sigma_2$ cancels
-every internal worldline edge (which exits one vertex in the slab and enters another) and
-equates total $\widetilde{E}'$ crossing $\Sigma_2$ to total $\widetilde{E}'$ crossing $\Sigma_1$.
 
-Next, for massive $\alpha$, $\widetilde{E}_\alpha(\mathbf{v})-\widetilde{E}_\alpha(\mathbf{0})
-= m_\alpha c^2(\gamma(v)-1) = \frac{1}{2}m_\alpha|\mathbf{v}|^2 + O(|\mathbf{v}|^4)$ as
-$\mathbf{v}\to\mathbf{0}$; for photons, $\widetilde{E}_0(\gamma)=0$; and in every reaction of
-$\mathcal{R}$,
+Now fix $S'$ and consider a finite multi-vertex reaction history modeled in $\mathbb{R}^{1+d}$ as a finite directed acyclic graph whose interior vertices $v \in V$ are spacetime reaction events from $\mathcal{R}$, whose internal edges $e \in E_{\mathrm{int}}$ are straight future-directed timelike or null segments $X'_e(\tau)$ from $v = \mathrm{src}(e)$ to $w = \mathrm{dst}(e)$, and whose external incoming ($e \in E_{\mathrm{in}}$, $(-\infty, 0] \to \mathrm{dst}(e)$) and outgoing ($e \in E_{\mathrm{out}}$, $[0, \infty) \to \mathrm{src}(e)$) legs are semi-infinite straight future-directed timelike or null rays. Let $\Sigma := \{X' \in \mathbb{R}^{1+d} : n_\mu X'^\mu = c_{\mathrm{cut}}\}$ be any spacelike hyperplane avoiding $V$, with future-directed timelike normal $n = (n_0, \mathbf{n})$ ($n_0 > |\mathbf{n}|$). Every worldline velocity $U'^\mu = (1, \mathbf{v}'/c)$ with $|\mathbf{v}'| \le c$ satisfies $n_\mu U'^\mu \ge n_0 - |\mathbf{n}| > 0$, so the linear function $X' \mapsto n_\mu X'^\mu$ increases strictly along every edge from $-\infty$ on $E_{\mathrm{in}}$ to $+\infty$ on $E_{\mathrm{out}}$. Partition $V = V_- \sqcup V_+$ into $V_- := \{v \in V : n_\mu X'^\mu(v) < c_{\mathrm{cut}}\}$ and $V_+ := \{v \in V : n_\mu X'^\mu(v) > c_{\mathrm{cut}}\}$. An edge $e$ intersects $\Sigma$ (necessarily at a unique interior point, oriented from $\{n_\mu X'^\mu < c_{\mathrm{cut}}\}$ to $\{n_\mu X'^\mu > c_{\mathrm{cut}}\}$) if and only if: (i) $e \in E_{\mathrm{in}}$ with $\mathrm{dst}(e) \in V_+$; (ii) $e \in E_{\mathrm{out}}$ with $\mathrm{src}(e) \in V_-$; or (iii) $e \in E_{\mathrm{int}}$ with $\mathrm{src}(e) \in V_-$ and $\mathrm{dst}(e) \in V_+$. Summing the vertex identity $\sum_{e : \mathrm{src}(e)=v}\widetilde{E}'(e) - \sum_{e : \mathrm{dst}(e)=v}\widetilde{E}'(e) = 0$ over all $v \in V_-$ cancels every internal edge having both endpoints in $V_-$, yielding
 \[
-  \Delta\widetilde{E}_0
-  = \sum_{b=1}^s \big(m_{\beta_b}c^2 + Q(\beta_b)\big)
-    - \sum_{a=1}^r \big(m_{\alpha_a}c^2 + Q(\alpha_a)\big)
-  = c^2\Delta m + 0 = c^2\Delta m .
+  \sum_{e \cap \Sigma \neq \emptyset} \widetilde{E}'(e)
+  = \sum_{e \in E_{\mathrm{in}}} \widetilde{E}'(e),
 \]
-Finally, $\widetilde{E}_\alpha(\mathbf{0})=m_\alpha c^2+Q(\alpha)\neq m_\alpha c^2$ whenever
-$Q(\alpha)\neq 0$.
+which is independent of $\Sigma$ (and similarly for $\mathbf{p}'$). Claims~(2) and~(3) follow by direct substitution into~\eqref{eq:charge-twist} using $\sum_{\mathrm{in}} Q = \sum_{\mathrm{out}} Q$ and $Q(\gamma) = 0$.
 \end{proof}
 
-\section{Isotropic Boost Kinematics and Symmetric Elastic Collisions}\label{sec:kinematics}
+\section{Isotropic Boost Actions and Symmetric Elastic Collisions}\label{sec:kinematics}
 
-Fix spatial dimension $d\ge2$ with Euclidean inner product $\mathbf{x}\cdot\mathbf{y}$ and norm
-$|\mathbf{x}|=\sqrt{\mathbf{x}\cdot\mathbf{x}}$.
+Fix spatial dimension $d \ge 2$ with Euclidean inner product $\mathbf{x}\cdot\mathbf{y}$ and norm $|\mathbf{x}| = \sqrt{\mathbf{x}\cdot\mathbf{x}}$.
 
-\begin{definition}[Isotropic boost kinematics and symmetric collisions]\label{def:kinematics}
+\begin{definition}[Specified boost actions and boosted symmetric elastic collisions]\label{def:kinematics}
+\leavevmode
 \begin{enumerate}
-\item \emph{$\kappa$-Kinematics ($\kappa\in\mathbb{R}$):} Set
-$\Omega_\kappa := \{\mathbf{v}\in\mathbb{R}^d : \allowbreak \kappa|\mathbf{v}|^2<1\}$ and
-$\gamma_\kappa(w) := \allowbreak (1-\kappa w^2)^{-1/2}$ for $\kappa w^2<1$. For $\mathbf{w}\in\Omega_\kappa$,
-the spacetime $\kappa$-boost (Lorentz boost for $\kappa=1/c^2>0$; Galilean boost for $\kappa=0$;
-$\operatorname{SO}(d+1)$ rotation preserving $c_E^2 t^2+|\mathbf{x}|^2$ for $\kappa=-1/c_E^2<0$)
-is
+\item \emph{$\kappa$-Boost action ($\kappa \in \mathbb{R}$):} Set $\Omega_\kappa := \{\mathbf{v} \in \mathbb{R}^d : \kappa|\mathbf{v}|^2 < 1\}$ and $\gamma_\kappa(w) := (1 - \kappa w^2)^{-1/2}$ for $\kappa w^2 < 1$. For $\mathbf{w} \in \Omega_\kappa$, the spacetime $\kappa$-boost (Lorentz boost for $\kappa = 1/c^2 > 0$; Galilean boost for $\kappa = 0$; Euclidean $\operatorname{SO}(d+1)$ spacetime rotation preserving $c_E^2 t^2 + |\mathbf{x}|^2$ for $\kappa = -1/c_E^2 < 0$) is
 \[
   t' = \gamma_\kappa(|\mathbf{w}|)(t + \kappa\mathbf{w}\cdot\mathbf{x}), \qquad
   \mathbf{x}' = \mathbf{x}_\perp + \gamma_\kappa(|\mathbf{w}|)(\mathbf{x}_\parallel + \mathbf{w}t),
 \]
-where $\mathbf{x}_\parallel := (\mathbf{w}\cdot\mathbf{x}/|\mathbf{w}|^2)\mathbf{w}$ (for
-$\mathbf{w}\neq\mathbf{0}$, and $\mathbf{0}$ if $\mathbf{w}=\mathbf{0}$) and
-$\mathbf{x}_\perp:=\mathbf{x}-\mathbf{x}_\parallel$. Along a uniform worldline
-$\mathbf{x}(t)=\mathbf{x}_0+\mathbf{v}t$ with $1+\kappa\mathbf{w}\cdot\mathbf{v}>0$ (meaning
-$dt'/dt>0$, so forward time orientation is preserved), the transformed velocity
-$\mathbf{v}'=d\mathbf{x}'/dt'$ is
+where $\mathbf{x}_\parallel := (\mathbf{w}\cdot\mathbf{x}/|\mathbf{w}|^2)\mathbf{w}$ for $\mathbf{w} \neq \mathbf{0}$ ($\mathbf{0}$ for $\mathbf{w} = \mathbf{0}$) and $\mathbf{x}_\perp := \mathbf{x} - \mathbf{x}_\parallel$. Along $\mathbf{x}(t) = \mathbf{x}_0 + \mathbf{v}t$ with $1 + \kappa\mathbf{w}\cdot\mathbf{v} > 0$ ($dt'/dt > 0$, preserving forward time orientation), $\mathbf{v}' = d\mathbf{x}'/dt'$ is
 \begin{equation}\label{eq:oplus-kappa}
   \mathbf{w}\oplus_\kappa\mathbf{v}
-  := \frac{\mathbf{w} + \mathbf{v}_\parallel + \sqrt{1-\kappa|\mathbf{w}|^2}\,\mathbf{v}_\perp}{1 + \kappa\mathbf{w}\cdot\mathbf{v}}.
+  := \frac{\mathbf{w} + \mathbf{v}_\parallel + \sqrt{1 - \kappa|\mathbf{w}|^2}\,\mathbf{v}_\perp}{1 + \kappa\mathbf{w}\cdot\mathbf{v}}.
 \end{equation}
-\item \emph{Carrollian kinematics ($c=0$):} Under a Carrollian boost $t'=t+\mathbf{b}\cdot\mathbf{x}$,
-$\mathbf{x}'=\mathbf{x}$ ($\mathbf{b}\in\mathbb{R}^d$)~\cite{LevyLeblond1965,Duval}, a uniform
-worldline $\mathbf{x}(t)=\mathbf{x}_0+\mathbf{v}t$ with $1+\mathbf{b}\cdot\mathbf{v}>0$ ($dt'/dt>0$)
-has transformed velocity
+\item \emph{Carrollian boost action ($c = 0$):} Under $t' = t + \mathbf{b}\cdot\mathbf{x}$, $\mathbf{x}' = \mathbf{x}$ ($\mathbf{b} \in \mathbb{R}^d$)~\cite{LevyLeblond1965,Duval}, a uniform worldline $\mathbf{x}(t) = \mathbf{x}_0 + \mathbf{v}t$ with $1 + \mathbf{b}\cdot\mathbf{v} > 0$ ($dt'/dt > 0$) transforms to
 \begin{equation}\label{eq:carroll-boost}
   \mathbf{b}\triangleright\mathbf{v} := \frac{\mathbf{v}}{1 + \mathbf{b}\cdot\mathbf{v}}.
 \end{equation}
-\item \emph{Boosted symmetric elastic collisions:} For any $\mathbf{v}\in\Omega\setminus\{\mathbf{0}\}$,
-$R\in\operatorname{SO}(d)$, and boost parameter $\mathbf{w}\in\Omega_\kappa$ satisfying
-$1\pm\kappa\mathbf{w}\cdot\mathbf{v}>0$ and $1\pm\kappa\mathbf{w}\cdot R\mathbf{v}>0$ (note
-that for $\kappa\ge0$ these inequalities hold automatically for \emph{every}
-$\mathbf{w},\mathbf{v}\in\Omega_\kappa$ by Cauchy--Schwarz; for Carrollian boosts, require
-$1\pm\mathbf{b}\cdot\mathbf{v}>0$ and $1\pm\mathbf{b}\cdot R\mathbf{v}>0$), the
-\emph{orientation-preserving boosted symmetric elastic collision} is the transition
-$(\mathbf{v}_1,\mathbf{v}_2)\to(\mathbf{u}_1,\mathbf{u}_2)$ with
+\item \emph{Boosted symmetric elastic collisions:} For $\mathbf{v} \in \Omega \setminus \{\mathbf{0}\}$, $R \in \operatorname{SO}(d)$, and $\mathbf{w} \in \Omega_\kappa$ satisfying $1 \pm \kappa\mathbf{w}\cdot\mathbf{v} > 0$ and $1 \pm \kappa\mathbf{w}\cdot R\mathbf{v} > 0$ (automatic for all $\mathbf{w}, \mathbf{v} \in \Omega_\kappa$ whenever $\kappa \ge 0$ by Cauchy--Schwarz; in the Carrollian case, require $1 \pm \mathbf{b}\cdot\mathbf{v} > 0$ and $1 \pm \mathbf{b}\cdot R\mathbf{v} > 0$), the \emph{orientation-preserving boosted symmetric elastic collision} is $(\mathbf{v}_1, \mathbf{v}_2) \to (\mathbf{u}_1, \mathbf{u}_2)$ with
 \[
   \mathbf{v}_1 = \mathbf{w}\oplus_\kappa\mathbf{v}, \quad
   \mathbf{v}_2 = \mathbf{w}\oplus_\kappa(-\mathbf{v}), \quad
   \mathbf{u}_1 = \mathbf{w}\oplus_\kappa(R\mathbf{v}), \quad
   \mathbf{u}_2 = \mathbf{w}\oplus_\kappa(-R\mathbf{v})
 \]
-(and similarly with $\mathbf{b}\triangleright(\cdot)$ in the Carrollian case).
+(and with $\mathbf{b}\triangleright(\cdot)$ in the Carrollian case). When working on a local domain $U = B_\varepsilon(\mathbf{0}) \cap \Omega$, a collision is admissible in $U$ whenever $\mathbf{v}_1, \mathbf{v}_2, \mathbf{u}_1, \mathbf{u}_2 \in U$.
 \end{enumerate}
 \end{definition}
 
 \begin{lemma}[Exact $\kappa$-norm identity]\label{lem:norm}
-For all $\kappa\in\mathbb{R}$ and $\mathbf{w},\mathbf{z}\in\Omega_\kappa$ with
-$1+\kappa\mathbf{w}\cdot\mathbf{z}\neq 0$, the operation~\eqref{eq:oplus-kappa} satisfies
+For all $\kappa \in \mathbb{R}$ and $\mathbf{w}, \mathbf{z} \in \Omega_\kappa$ with $1 + \kappa\mathbf{w}\cdot\mathbf{z} \neq 0$,
 \begin{equation}\label{eq:norm-id}
   1 - \kappa|\mathbf{w}\oplus_\kappa\mathbf{z}|^2
   = \frac{(1 - \kappa|\mathbf{w}|^2)(1 - \kappa|\mathbf{z}|^2)}{(1 + \kappa\mathbf{w}\cdot\mathbf{z})^2},
 \end{equation}
-and hence $\mathbf{w}\oplus_\kappa\mathbf{z}\in\Omega_\kappa$.
+and hence $\mathbf{w}\oplus_\kappa\mathbf{z} \in \Omega_\kappa$.
 \end{lemma}
 
 \begin{proof}
-Since $(\mathbf{w}+\mathbf{z}_\parallel)\perp\mathbf{z}_\perp$ and
-$|\mathbf{w}|^2|\mathbf{z}_\parallel|^2=(\mathbf{w}\cdot\mathbf{z})^2$, expanding the numerator
-of $1-\kappa|\mathbf{w}\oplus_\kappa\mathbf{z}|^2$ gives
+Since $(\mathbf{w} + \mathbf{z}_\parallel) \perp \mathbf{z}_\perp$ and $|\mathbf{w}|^2|\mathbf{z}_\parallel|^2 = (\mathbf{w}\cdot\mathbf{z})^2$, expanding the numerator of $1 - \kappa|\mathbf{w}\oplus_\kappa\mathbf{z}|^2$ gives
 \begin{align*}
-  (1+\kappa\mathbf{w}\cdot\mathbf{z})^2
-  &- \kappa|\mathbf{w}+\mathbf{z}_\parallel|^2
-   - \kappa(1-\kappa|\mathbf{w}|^2)|\mathbf{z}_\perp|^2 \\
+  (1 + \kappa\mathbf{w}\cdot\mathbf{z})^2
+  &- \kappa|\mathbf{w} + \mathbf{z}_\parallel|^2
+   - \kappa(1 - \kappa|\mathbf{w}|^2)|\mathbf{z}_\perp|^2 \\
   &= 1 + 2\kappa\mathbf{w}\cdot\mathbf{z} + \kappa^2|\mathbf{w}|^2|\mathbf{z}_\parallel|^2
      - \kappa|\mathbf{w}|^2 - 2\kappa\mathbf{w}\cdot\mathbf{z} - \kappa|\mathbf{z}_\parallel|^2
-     - \kappa(1-\kappa|\mathbf{w}|^2)|\mathbf{z}_\perp|^2 \\
-  &= (1-\kappa|\mathbf{w}|^2)(1-\kappa|\mathbf{z}_\parallel|^2)
-     - \kappa(1-\kappa|\mathbf{w}|^2)|\mathbf{z}_\perp|^2 \\
-  &= (1-\kappa|\mathbf{w}|^2)\big(1-\kappa(|\mathbf{z}_\parallel|^2+|\mathbf{z}_\perp|^2)\big)
-   = (1-\kappa|\mathbf{w}|^2)(1-\kappa|\mathbf{z}|^2) > 0,
+     - \kappa(1 - \kappa|\mathbf{w}|^2)|\mathbf{z}_\perp|^2 \\
+  &= (1 - \kappa|\mathbf{w}|^2)\bigl(1 - \kappa(|\mathbf{z}_\parallel|^2 + |\mathbf{z}_\perp|^2)\bigr)
+   = (1 - \kappa|\mathbf{w}|^2)(1 - \kappa|\mathbf{z}|^2) > 0;
 \end{align*}
-dividing by $(1+\kappa\mathbf{w}\cdot\mathbf{z})^2>0$ yields~\eqref{eq:norm-id}.
+dividing by $(1 + \kappa\mathbf{w}\cdot\mathbf{z})^2 > 0$ yields~\eqref{eq:norm-id}.
 \end{proof}
 
 \section{Proof of Zero-Regularity Barycentric Rigidity}\label{sec:proof-main}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:signature}]
-Because $E>0$, Axiom~(A1) ensures that the denominators $E(\mathbf{v}_1)+E(\mathbf{v}_2)=E(\mathbf{u}_1)+E(\mathbf{u}_2)>0$
-in Axiom~(A2) are positive and equal. Multiplying~(A2) by this common positive sum shows that,
-in the presence of~(A1),~(A2) is equivalent to the energy-flux conservation law
-\begin{equation}\label{eq:flux}
-  E(\mathbf{v}_1)\mathbf{v}_1 + E(\mathbf{v}_2)\mathbf{v}_2
-  = E(\mathbf{u}_1)\mathbf{u}_1 + E(\mathbf{u}_2)\mathbf{u}_2 .
-\end{equation}
+\emph{Part (1): Finite-$\kappa$ classification from~(A2) alone on $U = B_\varepsilon(\mathbf{0}) \cap \Omega_\kappa$.}
+Trivially (b) $\implies$ (a). To prove (a) $\implies$ (c), assume $E : U \to (0, \infty)$ satisfies~(A2) for all orientation-preserving boosted symmetric collisions whose four velocities lie in $U$, and let $\mathbf{u} \in U \setminus \{\mathbf{0}\}$ be arbitrary. Set $u := |\mathbf{u}| > 0$ (so $u < \varepsilon$ and $\kappa u^2 < 1$) and $\hat{\mathbf{e}}_1 := \mathbf{u}/u \in S^{d-1}$. Because $d \ge 2$, we may choose $\hat{\mathbf{e}}_2 \in S^{d-1}$ with $\hat{\mathbf{e}}_1 \cdot \hat{\mathbf{e}}_2 = 0$ and $R \in \operatorname{SO}(d)$ satisfying $R\hat{\mathbf{e}}_1 = \hat{\mathbf{e}}_2$, $R\hat{\mathbf{e}}_2 = -\hat{\mathbf{e}}_1$, and $R = \mathrm{id}$ on $\{\hat{\mathbf{e}}_1, \hat{\mathbf{e}}_2\}^\perp$.
 
-\medskip
-\emph{Step 1: Necessity for $\kappa$-kinematics ($\kappa\in\mathbb{R}$).}
-Assume $E:\Omega_\kappa\to(0,\infty)$ satisfies~(A1) and~(A2), and let
-$\mathbf{u}\in\Omega_\kappa\setminus\{\mathbf{0}\}$ be arbitrary. Set $u:=|\mathbf{u}|>0$
-($\kappa u^2<1$) and $\hat{\mathbf{e}}_1:=\mathbf{u}/u\in S^{d-1}$. Because $d\ge2$, we may
-choose a unit vector $\hat{\mathbf{e}}_2\in S^{d-1}$ with $\hat{\mathbf{e}}_1\cdot\hat{\mathbf{e}}_2=0$
-and an orthogonal rotation $R\in\operatorname{SO}(d)$ acting on $\operatorname{span}\{\hat{\mathbf{e}}_1,\hat{\mathbf{e}}_2\}$
-via $R\hat{\mathbf{e}}_1=\hat{\mathbf{e}}_2$, $R\hat{\mathbf{e}}_2=-\hat{\mathbf{e}}_1$ and as
-the identity on $\{\hat{\mathbf{e}}_1,\hat{\mathbf{e}}_2\}^\perp$.
+Set $s := \sqrt{1 - \kappa u^2} > 0$ and define
+\[
+  w := \frac{u}{1 + s} > 0, \qquad \mathbf{w} := w\hat{\mathbf{e}}_1, \qquad \mathbf{v} := w\hat{\mathbf{e}}_1.
+\]
+Direct algebra yields
+\[
+  \kappa w^2 = \frac{\kappa u^2}{(1 + s)^2} = \frac{1 - s^2}{(1 + s)^2} = \frac{1 - s}{1 + s} < 1,
+  \qquad
+  1 + \kappa w^2 = \frac{2}{1 + s} > 0,
+  \qquad
+  1 - \kappa w^2 = \frac{2s}{1 + s} > 0,
+\]
+so $\mathbf{w}, \mathbf{v} \in \Omega_\kappa$ satisfy $1 \pm \kappa\mathbf{w}\cdot\mathbf{v} = 1 \pm \kappa w^2 > 0$ and $1 \pm \kappa\mathbf{w}\cdot R\mathbf{v} = 1 > 0$. By~\eqref{eq:oplus-kappa}, the four collision velocities are
+\[
+  \mathbf{v}_1 = \frac{2w}{1 + \kappa w^2}\hat{\mathbf{e}}_1 = u\hat{\mathbf{e}}_1 = \mathbf{u},
+  \qquad
+  \mathbf{v}_2 = \mathbf{0},
+  \qquad
+  \mathbf{u}_{1,2} = w\hat{\mathbf{e}}_1 \pm \sqrt{1 - \kappa w^2}\,w\hat{\mathbf{e}}_2.
+\]
+We verify that all four velocities lie strictly inside $U$: $\mathbf{v}_1 = \mathbf{u} \in U$, $\mathbf{v}_2 = \mathbf{0} \in U$, $\mathbf{u}_{1,2} \in \Omega_\kappa$ by Lemma~\ref{lem:norm}, and since $(1 + s)^3 - (1 + 3s) = s^2(3 + s) > 0$ for every $s > 0$,
+\[
+  |\mathbf{u}_{1,2}|^2
+  = w^2\bigl(1 + (1 - \kappa w^2)\bigr)
+  = \frac{u^2}{(1 + s)^2}\cdot\frac{1 + 3s}{1 + s}
+  = u^2\,\frac{1 + 3s}{(1 + s)^3}
+  < u^2 < \varepsilon^2,
+\]
+so $\mathbf{u}_1, \mathbf{u}_2 \in U$. Now project Axiom~(A2) onto $\hat{\mathbf{e}}_1$. Because $\mathbf{u}_1 \cdot \hat{\mathbf{e}}_1 = \mathbf{u}_2 \cdot \hat{\mathbf{e}}_1 = w$ and $E(\mathbf{u}_1) + E(\mathbf{u}_2) > 0$, the $\hat{\mathbf{e}}_1$-component of the outgoing barycenter velocity equals $w$ \emph{without invoking~(A1)}:
+\[
+  \frac{E(\mathbf{u})\,u + E(\mathbf{0})\cdot 0}{E(\mathbf{u}) + E_0}
+  = \frac{E(\mathbf{u}_1)w + E(\mathbf{u}_2)w}{E(\mathbf{u}_1) + E(\mathbf{u}_2)}
+  = w.
+\]
+Multiplying by $E(\mathbf{u}) + E_0 > 0$ gives $E(\mathbf{u})(u - w) = E_0 w$. Since $u - w = u(1 - \frac{1}{1+s}) = \frac{u s}{1 + s} = s w$ with $s w > 0$, dividing by $s w$ proves
+\[
+  E(\mathbf{u}) = \frac{E_0}{s} = \frac{E_0}{\sqrt{1 - \kappa|\mathbf{u}|^2}}
+\]
+for every $\mathbf{u} \in U \setminus \{\mathbf{0}\}$ (and trivially at $\mathbf{u} = \mathbf{0}$), establishing (a) $\implies$ (c).
 
-For any $w,v\in\mathbb{R}$ satisfying $\kappa w^2<1$, $\kappa v^2<1$, and $1\pm\kappa wv>0$,
-take $\mathbf{w}=w\hat{\mathbf{e}}_1$ and $\mathbf{v}=v\hat{\mathbf{e}}_1$. Since
-$R\mathbf{v}=v\hat{\mathbf{e}}_2\perp\mathbf{w}$ has $\mathbf{w}\cdot(R\mathbf{v})=0$,
-all four orientation conditions in Definition~\ref{def:kinematics}(3) hold, and~\eqref{eq:oplus-kappa}
-gives:
-\[
-  \mathbf{v}_1 = \frac{w+v}{1+\kappa wv}\hat{\mathbf{e}}_1, \qquad
-  \mathbf{v}_2 = \frac{w-v}{1-\kappa wv}\hat{\mathbf{e}}_1, \qquad
-  \mathbf{u}_{1,2} = w\hat{\mathbf{e}}_1 \pm \sqrt{1-\kappa w^2}\,v\hat{\mathbf{e}}_2 .
-\]
-Crucially, $\mathbf{u}_1\cdot\hat{\mathbf{e}}_1 = \mathbf{u}_2\cdot\hat{\mathbf{e}}_1 = w$.
-Taking the inner product of~\eqref{eq:flux} with $\hat{\mathbf{e}}_1$ and applying~(A1) to the
-right-hand side yields
-\[
-  E(\mathbf{v}_1)\frac{w+v}{1+\kappa wv} + E(\mathbf{v}_2)\frac{w-v}{1-\kappa wv}
-  = \big(E(\mathbf{u}_1) + E(\mathbf{u}_2)\big)w
-  = \big(E(\mathbf{v}_1) + E(\mathbf{v}_2)\big)w .
-\]
-Subtracting $(E(\mathbf{v}_1)+E(\mathbf{v}_2))w$ from both sides and using the algebraic
-identities
-\[
-  \frac{w+v}{1+\kappa wv} - w = \frac{v(1-\kappa w^2)}{1+\kappa wv}, \qquad
-  \frac{w-v}{1-\kappa wv} - w = -\frac{v(1-\kappa w^2)}{1-\kappa wv},
-\]
-we divide by $v(1-\kappa w^2)\neq 0$ (for $v\neq0$ and $\kappa w^2<1$) to obtain
-\begin{equation}\label{eq:master-func}
-  \frac{E\!\left(\dfrac{w+v}{1+\kappa wv}\hat{\mathbf{e}}_1\right)}{1+\kappa wv}
-  = \frac{E\!\left(\dfrac{w-v}{1-\kappa wv}\hat{\mathbf{e}}_1\right)}{1-\kappa wv} .
-\end{equation}
-Specialize~\eqref{eq:master-func} to $v=w\neq 0$ with $\kappa w^2<1$ and $1+\kappa w^2>0$. Then
-$\frac{w-w}{1-\kappa w^2}=0$, so~\eqref{eq:master-func} reduces in one line to
-\begin{equation}\label{eq:double-vel}
-  E\!\left(\frac{2w}{1+\kappa w^2}\hat{\mathbf{e}}_1\right)
-  = E_0\,\frac{1+\kappa w^2}{1-\kappa w^2} .
-\end{equation}
-To evaluate $E(\mathbf{u})=E(u\hat{\mathbf{e}}_1)$, define
-\[
-  w := \frac{u}{1 + \sqrt{1-\kappa u^2}} > 0 .
-\]
-Because $\sqrt{1-\kappa u^2}>0$ (as $\kappa u^2<1$), direct algebra gives
-\[
-  \kappa w^2
-  = \frac{\kappa u^2}{\big(1+\sqrt{1-\kappa u^2}\big)^2}
-  = \frac{1 - (1-\kappa u^2)}{\big(1+\sqrt{1-\kappa u^2}\big)^2}
-  = \frac{1 - \sqrt{1-\kappa u^2}}{1 + \sqrt{1-\kappa u^2}} .
-\]
-From this exact expression, $\kappa w^2 < 1$ (since $-2\sqrt{1-\kappa u^2}<0$),
-$1+\kappa w^2 = \frac{2}{1+\sqrt{1-\kappa u^2}} > 0$,
-$1-\kappa w^2 = \frac{2\sqrt{1-\kappa u^2}}{1+\sqrt{1-\kappa u^2}} > 0$, and
-\[
-  \frac{2w}{1+\kappa w^2}
-  = 2\cdot\frac{u}{1+\sqrt{1-\kappa u^2}}\cdot\frac{1+\sqrt{1-\kappa u^2}}{2} = u, \qquad
-  \frac{1+\kappa w^2}{1-\kappa w^2} = \frac{1}{\sqrt{1-\kappa u^2}}.
-\]
-Inserting this $w$ into~\eqref{eq:double-vel} proves $E(\mathbf{u})=E_0(1-\kappa|\mathbf{u}|^2)^{-1/2}$
-for every $\mathbf{u}\in\Omega_\kappa\setminus\{\mathbf{0}\}$ (and trivially at $\mathbf{u}=\mathbf{0}$).
-
-\medskip
-\emph{Step 2: Sufficiency and Newtonian inertia limit for $\kappa$-kinematics.}
-Conversely, let $E(\mathbf{z}):=E_0(1-\kappa|\mathbf{z}|^2)^{-1/2}$ on $\Omega_\kappa$. For any
-orientation-preserving boosted symmetric collision in Definition~\ref{def:kinematics}(3), we
-have $1\pm\kappa\mathbf{w}\cdot\mathbf{z}>0$ for $\mathbf{z}\in\{\mathbf{v},R\mathbf{v}\}$, so
-taking positive square roots in Lemma~\ref{lem:norm} gives
+To prove (c) $\implies$ (b), let $E(\mathbf{z}) = E_0(1 - \kappa|\mathbf{z}|^2)^{-1/2}$ on $U$. For any orientation-preserving boosted symmetric collision in $U$, $1 \pm \kappa\mathbf{w}\cdot\mathbf{z} > 0$ for $\mathbf{z} \in \{\mathbf{v}, R\mathbf{v}\}$, so taking positive square roots in Lemma~\ref{lem:norm} gives
 \[
   E(\mathbf{w}\oplus_\kappa\mathbf{z})
-  = E_0\gamma_\kappa(|\mathbf{w}|)\gamma_\kappa(|\mathbf{z}|)(1+\kappa\mathbf{w}\cdot\mathbf{z}),
+  = E_0\gamma_\kappa(|\mathbf{w}|)\gamma_\kappa(|\mathbf{z}|)(1 + \kappa\mathbf{w}\cdot\mathbf{z}),
 \]
-and multiplying by~\eqref{eq:oplus-kappa} cancels the denominator $1+\kappa\mathbf{w}\cdot\mathbf{z}$:
 \[
   E(\mathbf{w}\oplus_\kappa\mathbf{z})(\mathbf{w}\oplus_\kappa\mathbf{z})
   = E_0\gamma_\kappa(|\mathbf{w}|)\gamma_\kappa(|\mathbf{z}|)
-    \Big(\mathbf{w} + \mathbf{z}_\parallel + \sqrt{1-\kappa|\mathbf{w}|^2}\,\mathbf{z}_\perp\Big).
+    \Bigl(\mathbf{w} + \mathbf{z}_\parallel + \sqrt{1 - \kappa|\mathbf{w}|^2}\,\mathbf{z}_\perp\Bigr).
 \]
-Adding the $+\mathbf{z}$ and $-\mathbf{z}$ contributions cancels all terms linear in
-$\mathbf{z}$, yielding
+Summing over $+\mathbf{z}$ and $-\mathbf{z}$ cancels the odd terms in $\mathbf{z}$, giving $E(\mathbf{w}\oplus_\kappa\mathbf{z}) + E(\mathbf{w}\oplus_\kappa(-\mathbf{z})) = 2E_0\gamma_\kappa(|\mathbf{w}|)\gamma_\kappa(|\mathbf{z}|)$ and $\sum_{\pm} E(\mathbf{w}\oplus_\kappa(\pm\mathbf{z}))(\mathbf{w}\oplus_\kappa(\pm\mathbf{z})) = 2E_0\gamma_\kappa(|\mathbf{w}|)\gamma_\kappa(|\mathbf{z}|)\mathbf{w}$. Since $|R\mathbf{v}| = |\mathbf{v}|$, setting $\mathbf{z} = \mathbf{v}$ and $\mathbf{z} = R\mathbf{v}$ verifies both~(A1) and~(A2). Rationalizing~\eqref{eq:mass-limit} gives
 \[
-  E(\mathbf{w}\oplus_\kappa\mathbf{z}) + E(\mathbf{w}\oplus_\kappa(-\mathbf{z}))
-  = 2E_0\gamma_\kappa(|\mathbf{w}|)\gamma_\kappa(|\mathbf{z}|),
+  \frac{2\bigl(E(\mathbf{u}) - E_0\bigr)}{|\mathbf{u}|^2}
+  = \frac{2\kappa E_0}{\sqrt{1 - \kappa|\mathbf{u}|^2}\bigl(1 + \sqrt{1 - \kappa|\mathbf{u}|^2}\bigr)},
 \]
-\[
-  E(\mathbf{w}\oplus_\kappa\mathbf{z})(\mathbf{w}\oplus_\kappa\mathbf{z})
-  + E(\mathbf{w}\oplus_\kappa(-\mathbf{z}))(\mathbf{w}\oplus_\kappa(-\mathbf{z}))
-  = 2E_0\gamma_\kappa(|\mathbf{w}|)\gamma_\kappa(|\mathbf{z}|)\,\mathbf{w}.
-\]
-Because $|R\mathbf{v}|=|\mathbf{v}|$, setting $\mathbf{z}=\mathbf{v}$ and $\mathbf{z}=R\mathbf{v}$
-produces identical right-hand sides, verifying both~(A1) and~(A2). Finally, rationalizing the
-numerator in~\eqref{eq:mass-limit} gives
-\[
-  \frac{2\big(E(\mathbf{u})-E_0\big)}{|\mathbf{u}|^2}
-  = \frac{2E_0}{|\mathbf{u}|^2}\cdot\frac{1-\sqrt{1-\kappa|\mathbf{u}|^2}}{\sqrt{1-\kappa|\mathbf{u}|^2}}
-  = \frac{2\kappa E_0}{\sqrt{1-\kappa|\mathbf{u}|^2}\big(1+\sqrt{1-\kappa|\mathbf{u}|^2}\big)} ,
-\]
-which converges to $\kappa E_0$ as $|\mathbf{u}|\to 0$, establishing all statements of Claim~(1).
+which converges to $\kappa E_0$ as $|\mathbf{u}| \to 0$.
 
 \medskip
-\emph{Step 3: Carrollian classification ($c=0$).}
-Assume $E:\mathbb{R}^d\setminus\{\mathbf{0}\}\to(0,\infty)$ satisfies~(A1) and~(A2) under local
-Carrollian boosts~\eqref{eq:carroll-boost}. For any $\hat{\mathbf{e}}_1\in S^{d-1}$, pick
-$\hat{\mathbf{e}}_2\perp\hat{\mathbf{e}}_1$ and $R\in\operatorname{SO}(d)$ with
-$R\hat{\mathbf{e}}_1=\hat{\mathbf{e}}_2$. For any $v>0$ and $\mathbf{b}=b\hat{\mathbf{e}}_1$
-with $|bv|<1$, we have $\mathbf{v}_1=\frac{v}{1+bv}\hat{\mathbf{e}}_1$,
-$\mathbf{v}_2=-\frac{v}{1-bv}\hat{\mathbf{e}}_1$, and $\mathbf{u}_{1,2}=\pm v\hat{\mathbf{e}}_2$
-(since $\mathbf{b}\cdot\hat{\mathbf{e}}_2=0$). Projecting~\eqref{eq:flux} onto $\hat{\mathbf{e}}_1$
-gives
-\begin{equation}\label{eq:carroll-func}
-  E\!\left(\frac{v}{1+bv}\hat{\mathbf{e}}_1\right)\frac{v}{1+bv}
-  - E\!\left(-\frac{v}{1-bv}\hat{\mathbf{e}}_1\right)\frac{v}{1-bv} = 0.
-\end{equation}
-Given any two speeds $s_1,s_2>0$, set $v:=\frac{2s_1 s_2}{s_1+s_2}>0$ and
-$b:=\frac{s_2-s_1}{2s_1 s_2}$. Then $|bv|=\frac{|s_2-s_1|}{s_1+s_2}<1$, $\frac{v}{1+bv}=s_1$,
-and $\frac{v}{1-bv}=s_2$, so multiplying~\eqref{eq:carroll-func} by $\frac{s_1 s_2}{v}$ gives
-$s_1 E(s_1\hat{\mathbf{e}}_1)=s_2 E(-s_2\hat{\mathbf{e}}_1)$ for all $s_1,s_2>0$. Setting
-$s_2=1$ yields $E(s_1\hat{\mathbf{e}}_1)=C(\hat{\mathbf{e}}_1)/s_1$ with
-$C(\hat{\mathbf{e}}_1):=E(-\hat{\mathbf{e}}_1)>0$; setting $s_1=1$ gives
-$C(\hat{\mathbf{e}}_1)=C(-\hat{\mathbf{e}}_1)$. Applying~(A1) at $\mathbf{b}=\mathbf{0}$, $v=1$
-for any two unit vectors $\hat{\mathbf{e}}_1,\hat{\mathbf{e}}'\in S^{d-1}$ (choosing
-$R\in\operatorname{SO}(d)$ with $R\hat{\mathbf{e}}_1=\hat{\mathbf{e}}'$, which exists for all
-$d\ge2$) gives $2C(\hat{\mathbf{e}}_1)=2C(\hat{\mathbf{e}}')$, so $C(\hat{\mathbf{e}}_1)\equiv C>0$
-is constant and $E(\mathbf{u})=C/|\mathbf{u}|$.
+\emph{Part (2): Carrollian classification on $U = B_\varepsilon(\mathbf{0}) \subseteq \mathbb{R}^d$.}
+Because Definition~\ref{def:kinematics}(3) has $\mathbf{v} \neq \mathbf{0}$ and $\mathbf{b}\triangleright\mathbf{z} = \mathbf{0} \iff \mathbf{z} = \mathbf{0}$, no collision in Definition~\ref{def:kinematics}(3) involves $\mathbf{0}$, leaving $E(\mathbf{0}) = E_0 > 0$ unconstrained by~(A1) and~(A2). Assume $E : U \to (0, \infty)$ satisfies~(A2) in $U$. Fix $\hat{\mathbf{e}}_1 \in S^{d-1}$, pick $\hat{\mathbf{e}}_2 \perp \hat{\mathbf{e}}_1$ and $R \in \operatorname{SO}(d)$ with $R\hat{\mathbf{e}}_1 = \hat{\mathbf{e}}_2$, and let $s_1, s_2 \in (0, \varepsilon)$ be any two speeds in $U \setminus \{\mathbf{0}\}$. Set
+\[
+  v := \frac{2 s_1 s_2}{s_1 + s_2} > 0, \qquad
+  b := \frac{s_2 - s_1}{2 s_1 s_2}, \qquad
+  \mathbf{b} := b\hat{\mathbf{e}}_1, \qquad
+  \mathbf{v} := v\hat{\mathbf{e}}_1.
+\]
+Then $|b v| = \frac{|s_2 - s_1|}{s_1 + s_2} < 1$, $\mathbf{b}\cdot(R\mathbf{v}) = 0$, $\mathbf{v}_1 = \frac{v}{1 + bv}\hat{\mathbf{e}}_1 = s_1\hat{\mathbf{e}}_1 \in U$, $\mathbf{v}_2 = -\frac{v}{1 - bv}\hat{\mathbf{e}}_1 = -s_2\hat{\mathbf{e}}_1 \in U$, and $\mathbf{u}_{1,2} = \pm v\hat{\mathbf{e}}_2$ satisfy $|\mathbf{u}_{1,2}| = v \le \max(s_1, s_2) < \varepsilon$, so all four velocities lie in $U \setminus \{\mathbf{0}\}$. Because $\mathbf{u}_1\cdot\hat{\mathbf{e}}_1 = \mathbf{u}_2\cdot\hat{\mathbf{e}}_1 = 0$, projecting~(A2) onto $\hat{\mathbf{e}}_1$ and multiplying by $E(\mathbf{v}_1) + E(\mathbf{v}_2) > 0$ gives $s_1 E(s_1\hat{\mathbf{e}}_1) - s_2 E(-s_2\hat{\mathbf{e}}_1) = 0$ for all $s_1, s_2 \in (0, \varepsilon)$. Fixing $s_0 := \min(1, \frac{\varepsilon}{2}) \in (0, \varepsilon)$ and setting $C(\hat{\mathbf{e}}_1) := s_0 E(-s_0\hat{\mathbf{e}}_1) > 0$ yields $E(s_1\hat{\mathbf{e}}_1) = C(\hat{\mathbf{e}}_1)/s_1$ for all $s_1 \in (0, \varepsilon)$, while $s_1 = s_2 = s_0$ gives $C(\hat{\mathbf{e}}_1) = C(-\hat{\mathbf{e}}_1)$. Conversely, for any positive even $C : S^{d-1} \to (0, \infty)$ and any admissible collision in $U$ with $1 \pm \mathbf{b}\cdot\mathbf{z} > 0$, we have $E(\mathbf{b}\triangleright(\pm\mathbf{z}))(\mathbf{b}\triangleright(\pm\mathbf{z})) = \pm C(\hat{\mathbf{z}})\mathbf{z}/|\mathbf{z}|$, so both incoming and outgoing barycenter numerators vanish identically ($\mathbf{0} = \mathbf{0}$), proving~(2a).
 
-Conversely, for $E(\mathbf{z})=C/|\mathbf{z}|$ and any $\mathbf{v}\neq\mathbf{0}$,
-$R\in\operatorname{SO}(d)$, and $\mathbf{b}\in\mathbb{R}^d$ with $|\mathbf{b}\cdot\mathbf{v}|<1$
-and $|\mathbf{b}\cdot R\mathbf{v}|<1$, we have $1\pm\mathbf{b}\cdot\mathbf{z}>0$ and hence
-$E(\mathbf{b}\triangleright(\pm\mathbf{z})) = C(1\pm\mathbf{b}\cdot\mathbf{z})/|\mathbf{z}|$,
-so $E(\mathbf{v}_1)+E(\mathbf{v}_2) = 2C/|\mathbf{v}| = 2C/|R\mathbf{v}| = E(\mathbf{u}_1)+E(\mathbf{u}_2)$
-and $E(\mathbf{v}_1)\mathbf{v}_1 + E(\mathbf{v}_2)\mathbf{v}_2 = (C/|\mathbf{v}|)(\mathbf{v}-\mathbf{v}) = \mathbf{0}
-= E(\mathbf{u}_1)\mathbf{u}_1 + E(\mathbf{u}_2)\mathbf{u}_2$. Finally, for $E\equiv E_0>0$,~\eqref{eq:carroll-func}
-reads $E_0(\frac{v}{1+bv}-\frac{v}{1-bv})=\frac{-2E_0 b v^2}{1-b^2 v^2}\neq 0$ for $b,v\neq 0$,
-completing Claim~(2).
+If~(A1) also holds, testing $\mathbf{b} = \mathbf{0}$ and $\mathbf{v} = s_0\hat{\mathbf{e}}_1$ against $R\hat{\mathbf{e}}_1 = \hat{\mathbf{e}}'$ for any $\hat{\mathbf{e}}_1, \hat{\mathbf{e}}' \in S^{d-1}$ (which lies in $U$ since $s_0 < \varepsilon$) gives $2 C(\hat{\mathbf{e}}_1)/s_0 = 2 C(\hat{\mathbf{e}}')/s_0$, forcing $C(\hat{\mathbf{e}}_1) \equiv C > 0$; conversely, when $C$ is constant, $E(\mathbf{v}_1) + E(\mathbf{v}_2) = (C/|\mathbf{v}|)((1 + \mathbf{b}\cdot\mathbf{v}) + (1 - \mathbf{b}\cdot\mathbf{v})) = 2C/|\mathbf{v}| = 2C/|R\mathbf{v}| = E(\mathbf{u}_1) + E(\mathbf{u}_2)$, proving~(2b). Since $\lim_{u\to 0^+} C(\hat{\mathbf{u}})/u = +\infty$ while $E(\mathbf{0}) = E_0$ is finite, the limit~\eqref{eq:mass-limit} is $+\infty$.
 
 \medskip
 \emph{Proof of Corollary~\ref{cor:signature}.}
-By Theorem~\ref{thm:main}, on a neighborhood of $\mathbf{u}=\mathbf{0}$ only $\kappa$-kinematics
-admits finite $E(\mathbf{0})=E_0>0$ (since Carrollian solutions fail at $\mathbf{0}$ or fail~(A2)),
-and $m=\kappa E_0>0$ with $E_0>0$ holds if and only if $\kappa=1/c^2>0$, where $E_0=m/\kappa=m c^2$.
-For each massive species $\alpha$ in Proposition~\ref{prop:obstruction}, single-species
-self-scattering forces $\widetilde{E}_\alpha(\mathbf{0})=m_\alpha c^2$, whence $Q(\alpha)=0$.
+By Theorem~\ref{thm:main}, on $B_\varepsilon(\mathbf{0}) \cap \Omega$ any positive solution of~(A2) has kinetic-inertia limit~\eqref{eq:mass-limit} equal to $+\infty$ in the Carrollian action and equal to $m = \kappa E_0$ in the $\kappa$-boost actions; since $E_0 > 0$, finite $m > 0$ holds if and only if $\kappa = 1/c^2 > 0$, where $E_0 = m/\kappa = m c^2$. Applying this to $\widetilde{E}_\alpha$ on $B_{\varepsilon_\alpha}(\mathbf{0})$ with kinetic inertia $m_\alpha > 0$ gives $m_\alpha c^2 + Q(\alpha) = \widetilde{E}_\alpha(\mathbf{0}) = m_\alpha c^2$, so $Q(\alpha) = 0$.
 \end{proof}
 
-\section{Dimensional and Kinematic Sharpness}\label{sec:sharpness}
+\section{Dimensional, Fusion-Quantifier, and Kinematic Sharpness}\label{sec:sharpness}
 
 \begin{proof}[Proof of Proposition~\ref{prop:sharp}]
-\emph{Part (1).} When $d=1$, $\operatorname{SO}(1)=\{+1\}$ gives $(\mathbf{u}_1,\mathbf{u}_2)=(\mathbf{v}_1,\mathbf{v}_2)$,
-and even under reflection $-1\in\operatorname{O}(1)$ we have $(\mathbf{u}_1,\mathbf{u}_2)=(\mathbf{v}_2,\mathbf{v}_1)$,
-leaving both symmetric sums $E(v_1)+E(v_2)$ and $E(v_1)v_1+E(v_2)v_2$ trivially unchanged for
-every function $E:(-c,c)\to(0,\infty)$. If, however, a symmetric inelastic fusion
-$\alpha(v)+\alpha(-v)\to\beta_v(0)$ is allowed in $d=1$, boosting by $w\in(-c,c)$ gives
-incoming velocities $v_1=\frac{w+v}{1+wv/c^2}$, $v_2=\frac{w-v}{1-wv/c^2}$ and outgoing
-velocity $u=w$ of $\beta_v$. Conservation of energy $E_\alpha(v_1)+E_\alpha(v_2)=E_{\beta_v}(w)$
-and inertiality of the energy barycenter $E_\alpha(v_1)v_1+E_\alpha(v_2)v_2=E_{\beta_v}(w)w$
-eliminate $E_{\beta_v}(w)$ upon substitution, recovering~\eqref{eq:master-func}--\eqref{eq:double-vel}
-with $\kappa=1/c^2$ and hence $E_\alpha(u)=m_\alpha c^2(1-u^2/c^2)^{-1/2}$ with zero regularity!
+\emph{Part (1).} (a) In $d = 1$, $\operatorname{O}(1) = \{\pm 1\}$ sends $(v_1, v_2)$ to $(v_1, v_2)$ or $(v_2, v_1)$, leaving $E(v_1) + E(v_2)$ and $E(v_1)v_1 + E(v_2)v_2$ unchanged for every $E : (-c, c) \to (0, \infty)$.
+
+(b) Fix $v = c\tanh a \in (0, c)$ ($a > 0$) and parameterize $w = c\tanh\eta$ ($\eta \in \mathbb{R}$), so $v_{1,2} = c\tanh(\eta \pm a)$. Write $E_\alpha(c\tanh\theta) =: F(\theta)\cosh\theta$ with $F : \mathbb{R} \to (0, \infty)$. Using $\tanh(\eta \pm a) - \tanh\eta = \frac{\pm\sinh a}{\cosh\eta\cosh(\eta \pm a)}$, barycentric inertiality~(A2) for $\alpha(v_1) + \alpha(v_2) \to \beta_v(w)$ reads
+\begin{align*}
+  \frac{E_\alpha(v_1)v_1 + E_\alpha(v_2)v_2}{E_\alpha(v_1) + E_\alpha(v_2)} = w
+  &\iff E_\alpha(v_1)(v_1 - w) + E_\alpha(v_2)(v_2 - w) = 0 \\
+  &\iff \frac{c\sinh a}{\cosh\eta}\bigl(F(\eta + a) - F(\eta - a)\bigr) = 0,
+\end{align*}
+which holds for all $\eta \in \mathbb{R}$ if and only if $F(\eta + a) = F(\eta - a)$ for all $\eta \in \mathbb{R}$ (i.e., $F$ is $2a$-periodic). Under $F(\eta + a) = F(\eta - a)$,~(A1) holds if and only if $E_{\beta_v}(c\tanh\eta) = F(\eta + a)(\cosh(\eta + a) + \cosh(\eta - a)) = 2 F(\eta + a)\cosh\eta\cosh a > 0$. Choosing the real-analytic $2a$-periodic function $F(\eta) = 2 + \cos(\pi\eta/a) > 0$ gives $E_\alpha(0) = F(0) = 3$, $E_\alpha(v) = F(a)\cosh a = \cosh a \neq 3\cosh a$, and $E_\alpha(c\tanh\eta) = (3 - \frac{\pi^2}{2a^2}\eta^2)(1 + \frac{1}{2}\eta^2) + O(\eta^4) = 3 + \frac{3 - \pi^2/a^2}{2}\eta^2 + O(\eta^4)$, so $m = \frac{1}{c^2}(3 - \frac{\pi^2}{a^2}) \neq \frac{E_\alpha(0)}{c^2}$.
+
+(c) If~(A2) holds for fusions across all $v \in (0, v_*)$, set $a_* := \operatorname{artanh}(v_*/c) > 0$. Then $F(\eta + a) = F(\eta - a)$ for all $\eta \in \mathbb{R}$ and all $a \in (0, a_*)$. Given any $\theta_1, \theta_2 \in \mathbb{R}$ with $|\theta_1 - \theta_2| < 2a_*$, choosing $\eta := \frac{\theta_1 + \theta_2}{2}$ and $a := \frac{|\theta_1 - \theta_2|}{2} \in [0, a_*)$ gives $F(\theta_1) = F(\theta_2)$; covering $\mathbb{R}$ by overlapping intervals of length $a_*$ forces $F(\theta) \equiv F(0) = E_\alpha(0)$, i.e., $E_\alpha(u) = E_\alpha(0)(1 - u^2/c^2)^{-1/2}$.
 
 \medskip
-\emph{Part (2).} For $\kappa=0$ and $E_{\mathrm{Gal}}(\mathbf{u})=E_0+\frac{1}{2}m|\mathbf{u}|^2$,
-the collision $\mathbf{v}_{1,2}=(w\pm v)\hat{\mathbf{e}}_1\to\mathbf{u}_{1,2}=w\hat{\mathbf{e}}_1\pm v\hat{\mathbf{e}}_2$
-has $E_{\mathrm{Gal}}(\mathbf{v}_1)+E_{\mathrm{Gal}}(\mathbf{v}_2)=2E_0+m(w^2+v^2)=E_{\mathrm{Gal}}(\mathbf{u}_1)+E_{\mathrm{Gal}}(\mathbf{u}_2)$.
-Along $\hat{\mathbf{e}}_2$ both fluxes vanish by symmetry, while along $\hat{\mathbf{e}}_1$
-the difference between incoming and outgoing fluxes is
+\emph{Part (2).} For $\kappa = 0$ and $E_{\mathrm{Gal}}(\mathbf{u}) = E_0 + \frac{1}{2}m|\mathbf{u}|^2$, the collision $\mathbf{v}_{1,2} = (w \pm v)\hat{\mathbf{e}}_1 \to \mathbf{u}_{1,2} = w\hat{\mathbf{e}}_1 \pm v\hat{\mathbf{e}}_2$ satisfies $E_{\mathrm{Gal}}(\mathbf{v}_1) + E_{\mathrm{Gal}}(\mathbf{v}_2) = 2E_0 + m(w^2 + v^2) = E_{\mathrm{Gal}}(\mathbf{u}_1) + E_{\mathrm{Gal}}(\mathbf{u}_2)$, while along $\hat{\mathbf{e}}_1$ the incoming minus outgoing energy-weighted velocity sum is
 \[
-  \Big[\big(E_0+\tfrac{1}{2}m(w+v)^2\big)(w+v)
-     + \big(E_0+\tfrac{1}{2}m(w-v)^2\big)(w-v)\Big]
-  - \big(2E_0+m(w^2+v^2)\big)w
+  \Bigl[\bigl(E_0 + \tfrac{1}{2}m(w + v)^2\bigr)(w + v)
+     + \bigl(E_0 + \tfrac{1}{2}m(w - v)^2\bigr)(w - v)\Bigr]
+  - \bigl(2E_0 + m(w^2 + v^2)\bigr)w
   = 2 m v^2 w,
 \]
-since $(w+v)^3+(w-v)^3 = 2w^3+6wv^2 = 2w(w^2+v^2) + 4wv^2$. Dividing by total energy
-$2E_0+m(w^2+v^2)$ yields~\eqref{eq:galilean-kink}.
+using $(w + v)^3 + (w - v)^3 = 2w^3 + 6wv^2$. Dividing by $2E_0 + m(w^2 + v^2)$ yields~\eqref{eq:galilean-kink}.
 
 \medskip
-\emph{Part (3).} Suppose $\kappa=-1/c_E^2<0$ and a function $E:\mathbb{R}^d\to(0,\infty)$
-satisfied~(A1) and~(A2) whenever $1\pm\kappa\mathbf{w}\cdot\mathbf{v}\neq 0$ and
-$1\pm\kappa\mathbf{w}\cdot R\mathbf{v}\neq 0$. By restriction to orientation-preserving boosts
-($|w|,|v|<c_E$), Step~1 of Theorem~\ref{thm:main} already forces $E(\mathbf{z})=E_0(1+|\mathbf{z}|^2/c_E^2)^{-1/2}$
-for all $\mathbf{z}\in\mathbb{R}^d$ with $E_0=E(\mathbf{0})>0$. Now choose $\mathbf{w}=2c_E\hat{\mathbf{e}}_1$,
-$\mathbf{v}=c_E\hat{\mathbf{e}}_1$, and $R\mathbf{v}=c_E\hat{\mathbf{e}}_2\perp\mathbf{w}$, so
-that $1+\kappa\mathbf{w}\cdot\mathbf{v}=1-2=-1\neq 0$, $1-\kappa\mathbf{w}\cdot\mathbf{v}=3\neq 0$,
-and $1\pm\kappa\mathbf{w}\cdot R\mathbf{v}=1\neq 0$. Because $\sqrt{(1+\kappa\mathbf{w}\cdot\mathbf{z})^2}=|1+\kappa\mathbf{w}\cdot\mathbf{z}|$
-in Lemma~\ref{lem:norm}, we obtain
-\[
-  E(\mathbf{v}_1)+E(\mathbf{v}_2)
-  = E_0\gamma_\kappa(2c_E)\gamma_\kappa(c_E)\big(|-1|+|3|\big)
-  = 4 E_0\gamma_\kappa(2c_E)\gamma_\kappa(c_E),
-\]
-whereas
-\[
-  E(\mathbf{u}_1)+E(\mathbf{u}_2)
-  = E_0\gamma_\kappa(2c_E)\gamma_\kappa(c_E)\big(|1|+|1|\big)
-  = 2 E_0\gamma_\kappa(2c_E)\gamma_\kappa(c_E),
-\]
-contradicting~(A1) since $E_0>0$.
+\emph{Part (3).} For $\kappa = -1/c_E^2 < 0$, along $\mathbf{x}(t) = \mathbf{v}t$ we have $dt'/dt = \gamma_\kappa(|\mathbf{w}|)(1 + \kappa\mathbf{w}\cdot\mathbf{v})$. At $\mathbf{w} = 2c_E\hat{\mathbf{e}}_1$, $\mathbf{v} = c_E\hat{\mathbf{e}}_1$, and $R\mathbf{v} = c_E\hat{\mathbf{e}}_2 \perp \mathbf{w}$, the four factors $1 + \kappa\mathbf{w}\cdot\mathbf{z}$ on $(+\mathbf{v}, -\mathbf{v}, +R\mathbf{v}, -R\mathbf{v})$ are $(-1, +3, +1, +1)$. Because $dt'/dt < 0$ on the first leg alone, its pre-collision segment $t < 0$ maps to $t' > 0$ (an outgoing leg in $t'$), converting the $2 \to 2$ collision in $t$ into a $1 \to 3$ vertex in $t'$. If instead one retains the algebraic $2 \to 2$ leg pairing $(\mathbf{v}_1, \mathbf{v}_2) \to (\mathbf{u}_1, \mathbf{u}_2)$ for all $1 \pm \kappa\mathbf{w}\cdot\mathbf{z} \neq 0$, restricting first to $|w|, |v| < c_E$ forces $E(\mathbf{z}) = E_0(1 + |\mathbf{z}|^2/c_E^2)^{-1/2}$ by Theorem~\ref{thm:main}(1), whereupon Lemma~\ref{lem:norm} with $\sqrt{(1 + \kappa\mathbf{w}\cdot\mathbf{z})^2} = |1 + \kappa\mathbf{w}\cdot\mathbf{z}|$ gives $E(\mathbf{v}_1) + E(\mathbf{v}_2) = E_0\gamma_\kappa(2c_E)\gamma_\kappa(c_E)(|-1| + |3|) = 4 E_0\gamma_\kappa(2c_E)\gamma_\kappa(c_E) \neq 2 E_0\gamma_\kappa(2c_E)\gamma_\kappa(c_E) = E(\mathbf{u}_1) + E(\mathbf{u}_2)$, violating~(A1).
 \end{proof}
+
+\begin{remark}[Verification scope]
+Table~\ref{tab:mc2-verify} records the exact boundary between the analytical zero-regularity proofs in Sections~\ref{sec:obstruction}--\ref{sec:sharpness} and the symbolic polynomial-ring and rational DAG checks in the standalone Python~3 script \code{anc/verify.py} (standard library only, \code{RuntimeError}-guarded, replayed offline in \code{python:3.12.7-slim}), archived at \href{https://doi.org/10.5281/zenodo.25180378}{\nolinkurl{doi:10.5281/zenodo.25180378}} and \url{https://github.com/tommac/barycentric-mass-energy}.
+\end{remark}
+
+\begin{table}[htbp]
+\centering
+\caption{Verification scope separating analytical zero-regularity proofs from symbolic polynomial-ring and DAG checks in \texttt{anc/verify.py}.}\label{tab:mc2-verify}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Result & Method in \code{anc/verify.py} & Exact scope and boundary \\
+\midrule
+Proposition~\ref{prop:obstruction} & Exact $\mathbb{Q}$ $2$-vertex reaction DAG \& $3$ tilted spacelike cuts & Verifies mass-shell, vertex $4$-momentum/charge, $\Delta\widetilde{E}_0 = c^2\Delta m$, and boosted tilted-hyperplane totals on a multi-species radiative DAG; general DAG induction is a paper proof. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:main}(1) \& Lemma~\ref{lem:norm} & Symbolic algebra in $\mathbb{Q}[\kappa,w,z_\parallel,z_{\perp,\mathrm{sq}}]$ \& $\mathbb{Q}[s]$ & Proves general-$d$ $\kappa$-norm~\eqref{eq:norm-id}, (A2)-only longitudinal reduction, local ball bound $(1+s)^3 - (1+3s) = s^2(3+s)$, and general-$d$ sufficiency identically over $\mathbb{Q}$; arbitrary-$E$ inversion is analytical. \\
+\addlinespace[3pt]
+Theorem~\ref{thm:main}(2) & Symbolic algebra in $\mathbb{Q}[s_1,s_2]$ \& $8$-variable polynomial ring & Proves harmonic-mean speed inversion and verifies that even anisotropic $C(\hat{\mathbf{u}})/|\mathbf{u}|$ satisfies~(A2) identically while violating~(A1) by $2(C_v - C_u)/|\mathbf{v}|$. \\
+\addlinespace[3pt]
+Proposition~\ref{prop:sharp}(1)--(3) & Symbolic $6$-variable fusion ring + $\mathbb{Q}[E_0,m,w,v]$ & Proves~(A1)--(A2) for $2a$-periodic $d=1$ fusion, evaluates smooth $F(\eta) = 2 + \cos(\pi\eta/a)$ over $\mathbb{Q}$, proves Galilean kink~\eqref{eq:galilean-kink} symbolically, and checks Euclidean $dt'/dt$ reversal. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{thebibliography}{99}
 
